@@ -8,3 +8,6 @@ private/
 node_modules/
 .wrangler/
 dist/
+
+# Stray copy of the original zip (has the old demo location): never commit
+PlaneWatch/
