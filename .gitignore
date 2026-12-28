@@ -1,0 +1,9 @@
+# Private: real landmarks and anything that could identify the house
+private/
+*.local.json
+.dev.vars
+.env*
+
+# Tooling
+node_modules/
+.wrangler/
