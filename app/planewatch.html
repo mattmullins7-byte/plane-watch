@@ -479,7 +479,8 @@ function recapLines(k){const d=days[k];if(!d)return null;const isToday=k===dkey(
   const m=k.slice(0,7),mon=visits[m]||{},when=m===dkey().slice(0,7)?"this month":"that month";
   for(const key of d.v.filter(x=>(mon[x]?.c||0)>=3).sort((a,b)=>mon[b].c-mon[a].c).slice(0,3))out.push(`A regular: ${mon[key].who}, has flown over ${mon[key].c} times ${when}.`);
   const on=d.cov.reduce((a,b)=>a+b,0),now=new Date(),span=isToday?now.getHours()*60+now.getMinutes():1440;
-  const note=on<span*.9?`Plane Watch was off for part of the ${isToday?"day so far":"day"} (it was on for ${hrs(on)}${span>=60?` of ${Math.round(span/60)}`:""}), so this only counts what it saw while it was on.`:"Only counts what Plane Watch saw while it was on.";
+  const total=Math.round(span/60),onTxt=on<60||total<2?`it was on for ${hrs(on)}${isToday?" so far":""}`:`it was on for about ${Math.min(total,Math.round(on/60))} of the ${total} hours${isToday?" so far":""}`;
+  const note=on<span*.9?`Plane Watch was off for part of the day (${onTxt}), so this only counts what it saw while it was on.`:"Only counts what Plane Watch saw while it was on.";
   return{lines:out,note}}
 let recapSig="";
 function drawRecap(){const k=dkey(),show=S.recap&&(DEMO||new Date().getHours()>=S.recapHour)&&days[k];
