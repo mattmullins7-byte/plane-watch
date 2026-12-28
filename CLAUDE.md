@@ -49,7 +49,7 @@ Dad runs a local helper; the page and facts file update themselves from this pub
   - Stays on one side: "Look out [N landmark]" etc.
   - Stays in a corner: combine two, e.g. NE = "Look out [N], toward [E]".
   - Crosses sides: "Start at [W], it's heading toward [N]".
-  - Nearly overhead: "Go outside and look straight up. It's coming from over [S]".
+  - Nearly overhead: "Look straight up. It's coming from over [S]". Matt: never say "Go outside".
 - Add how high to look: low, halfway up, or high.
 - No flicker when a plane is near the line between directions (hysteresis).
 - Landmarks are editable in Settings, each with its own wording, and stored only in his browser. No landmark set: use the plain direction.
@@ -88,7 +88,9 @@ Flyovers always outrank emergency and airport alerts. Each alert type has its ow
 ## Data facts
 - **adsb.fi** (https://opendata.adsb.fi): 1 request/second total, personal non-commercial use, credit link required, no CORS. Nearby planes: `/api/v3/lat/{lat}/lon/{lon}/dist/{nm}`.
 - Poll nearby planes every 5 seconds or slower. Cache in the Worker so extra tabs don't multiply requests. Back off on errors. Stay under Cloudflare's free 100,000 requests/day.
-- **adsbdb.com**: routes and photos, called from the page. Routes can be outdated, so keep the `legOf()` check that hides routes that don't fit.
+- **Routes**: adsb.lol route files first (`https://vrs-standing-data.adsb.lol/routes/<first 2 letters>/<callsign>.json`, CORS open, multi-stop), adsbdb.com as backup. adsbdb was fully down (HTTP 500) on 2026-12-28, which left most planes with no route. Routes can be outdated, so keep the `legOf()` check that hides routes that don't fit. The `AIRLINES` table gives airline names and IATA flight numbers when no route is known.
+- **adsbdb.com**: photos (and backup routes), called from the page. No photo when it is down.
+- **Several planes at once**: the one that gets closest to the house in the next 30 s leads (`near30`), kept unless another is 0.25 mi closer; the next one is offered in an "Also flying over" button. The demo has Delta DAL1188 crossing the circle while Southwest comes overhead.
 - Ruled out: airplanes.live (paid only), adsb.lol (500/day limit), Planespotters photos (closed to new users).
 - **LiveATC** bans third-party use of its audio. Link only.
 - **Map tiles (checked 2026-12-28, all load from localhost):** satellite = USGS National Map `USGSImageryOnly` (public domain; native zoom 16; credit "USDA, USGS The National Map"; open water has a few blank tiles). Dark = Stadia `alidade_smooth_dark` (free non-commercial; no key from localhost; public hosting would need a free Stadia account + domain). Street = OpenStreetMap standard (light use OK; keep credit visible; never prefetch). Ruled out: CARTO (needs key), Esri (terms unreadable), EOX (no confirmed XYZ URL).

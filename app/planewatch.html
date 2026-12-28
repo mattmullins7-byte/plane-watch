@@ -45,6 +45,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr) clamp(360px,39vw,500px);gr
 #headline{font-size:clamp(30px,3.3vw,46px);line-height:1.06;font-weight:700;letter-spacing:-.01em}
 #sub{color:var(--ink2);font-weight:600;font-size:17px;margin-top:-4px}
 #back{align-self:flex-start}
+#also{align-self:flex-start;text-align:left;background:#FFF3D6;border:1.5px solid var(--rust);color:var(--ink);font-weight:600}
 
 /* where to look */
 #look{background:var(--card);border:1.5px solid var(--ink);border-radius:14px;padding:14px 18px;display:flex;gap:16px;align-items:center}
@@ -161,6 +162,7 @@ dialog h3{font-size:21px;margin:22px 0 4px;padding-top:14px;border-top:1px solid
   <h1 id="headline">Looking for planes…</h1>
   <div id="sub"></div>
   <button id="back" hidden>Back to automatic</button>
+  <button id="also" hidden></button>
   <div id="look" hidden>
    <svg viewBox="0 0 58 58" aria-hidden="true"><circle cx="29" cy="29" r="26" fill="none" stroke="#1F1C17" stroke-width="2"/><text x="29" y="13" text-anchor="middle" font-size="9" font-family="Source Sans 3,Segoe UI,sans-serif" font-weight="700" fill="#6B6358">N</text><g id="needle" style="transform-origin:29px 29px"><path d="M29 29 L29 8" stroke="#9A3F1B" stroke-width="4" stroke-linecap="round"/></g><circle cx="29" cy="29" r="4" fill="#1F1C17"/></svg>
    <div><div class="lbl">Where to look</div><div id="lookText"></div><div id="lookSub"></div></div>
@@ -177,7 +179,7 @@ dialog h3{font-size:21px;margin:22px 0 4px;padding-top:14px;border-top:1px solid
   <ol id="list"></ol>
  </section>
 </main>
-<footer><a href="https://www.liveatc.net/search/?icao=ktpa" target="_blank" rel="noopener">Listen to Tampa Tower</a><span>Planes: <a href="https://adsb.fi" target="_blank" rel="noopener">adsb.fi</a> · Routes and photos: <a href="https://www.adsbdb.com" target="_blank" rel="noopener">adsbdb</a> · Airport delays: <a href="https://nasstatus.faa.gov" target="_blank" rel="noopener">FAA</a></span></footer>
+<footer><a href="https://www.liveatc.net/search/?icao=ktpa" target="_blank" rel="noopener">Listen to Tampa Tower</a><span>Planes: <a href="https://adsb.fi" target="_blank" rel="noopener">adsb.fi</a> · Routes: <a href="https://adsb.lol" target="_blank" rel="noopener">adsb.lol</a> · Routes and photos: <a href="https://www.adsbdb.com" target="_blank" rel="noopener">adsbdb</a> · Airport delays: <a href="https://nasstatus.faa.gov" target="_blank" rel="noopener">FAA</a></span></footer>
 
 <dialog id="dlg">
  <div class="dBody">
@@ -263,6 +265,7 @@ function measure(p){ // where it is now, and its closest future pass if it holds
   const [x,y]=xy(la,lo),vx=p.gs/3600*Math.sin(rad(p.trk)),vy=p.gs/3600*Math.cos(rad(p.trk)),v2=vx*vx+vy*vy;
   p.dist=Math.hypot(x,y)*NM2MI;p.brg=(deg(Math.atan2(x,y))+360)%360; // direction of the plane as seen from the house
   const t=v2>1e-6?-(x*vx+y*vy)/v2:0;p.tc=t;p.miss=t>0?Math.hypot(x+vx*t,y+vy*t)*NM2MI:p.dist;
+  const t30=Math.min(Math.max(t,0),30);p.near30=Math.hypot(x+vx*t30,y+vy*t30)*NM2MI; // closest it gets in the next 30 seconds
 }
 /* ---------- data ---------- */
 let planes=new Map(),lastOK=0,fails=0,nextPoll=0,busy=false;
@@ -298,23 +301,49 @@ function demo(){const t=((Date.now()-dt0)/1000)%LOOP;
   {hex:"demo1",flight:"SWA1739",r:"N8969S",t:"B38M",desc:"BOEING 737 MAX 8",ownOp:"SOUTHWEST AIRLINES CO",year:"2025",...fly(t,150,350,260,.12),alt_baro:Math.round((2500+t*25)/25)*25,gs:260,track:350,baro_rate:1500,category:"A3"},
   {hex:"demo4",flight:"PACK21",r:"62-3551",t:"K35R",desc:"BOEING KC-135R Stratotanker",ownOp:"UNITED STATES AIR FORCE",...fly(t,215,200,250,-1),alt_baro:3500,gs:250,track:200,baro_rate:0,category:"A5",dbFlags:1},
   {hex:"demo5",flight:"N135DM",r:"N135DM",t:"EC35",desc:"AIRBUS HELICOPTERS EC135",year:"2012",...fly(t,275,300,110,.3),alt_baro:800,gs:110,track:300,baro_rate:0,category:"A7"},
+  {hex:"demo6",flight:"DAL1188",r:"N317DN",t:"A321",desc:"AIRBUS A-321",ownOp:"DELTA AIR LINES INC",year:"2016",...fly(t,128,330,180,1),alt_baro:Math.round((t*30)/25)*25,gs:180,track:330,baro_rate:1800,category:"A3"}, // passes farther away while Southwest comes overhead
   {hex:"demo2",flight:"N800WE",r:"N800WE",t:"C182",desc:"CESSNA 182 Skylane",year:"1979",...fly(t,150,88,130,-6.6),alt_baro:4200,gs:130,track:88,baro_rate:0,category:"A1"}]}
 const DEMO_ROUTES={
   SWA1739:{callsign_iata:"WN1739",airline:{name:"Southwest Airlines"},origin:{iata_code:"TPA",municipality:"Tampa",latitude:27.9755,longitude:-82.5332},destination:{iata_code:"MDW",municipality:"Chicago",latitude:41.7868,longitude:-87.7522}},
+  DAL1188:{callsign_iata:"DL1188",airline:{name:"Delta Air Lines"},origin:{iata_code:"TPA",municipality:"Tampa",latitude:27.9755,longitude:-82.5332},destination:{iata_code:"ATL",municipality:"Atlanta",latitude:33.6407,longitude:-84.4277}},
   BAW2166:{callsign_iata:"BA2166",airline:{name:"British Airways"},origin:{iata_code:"TPA",municipality:"Tampa",latitude:27.9755,longitude:-82.5332},destination:{iata_code:"LGW",municipality:"London",latitude:51.1481,longitude:-0.1903}}};
 /* ---------- route and photo lookups, only for planes we show ---------- */
-const routes=new Map(),craft=new Map();
+const routes=new Map(),craft=new Map(),AIRLINE_CALL=/^[A-Z]{3}\d/;
+// Airline names by call-sign prefix, so a flight still gets a plain name when no route is known
+const AIRLINES={AAL:["AA","American Airlines"],DAL:["DL","Delta Air Lines"],UAL:["UA","United Airlines"],SWA:["WN","Southwest Airlines"],JBU:["B6","JetBlue"],ASA:["AS","Alaska Airlines"],
+  NKS:["NK","Spirit Airlines"],FFT:["F9","Frontier Airlines"],AAY:["G4","Allegiant Air"],MXY:["MX","Breeze Airways"],SCX:["SY","Sun Country Airlines"],HAL:["HA","Hawaiian Airlines"],
+  VXP:["XP","Avelo Airlines"],ENY:["MQ","American Eagle"],JIA:["OH","American Eagle"],PDT:["PT","American Eagle"],EDV:["9E","Delta Connection"],SKW:["OO","SkyWest Airlines"],
+  RPA:["YX","Republic Airways"],ASH:["YV","Mesa Airlines"],GJS:["G7","GoJet Airlines"],QXE:["QX","Horizon Air"],SIL:["3M","Silver Airways"],
+  ACA:["AC","Air Canada"],ROU:["RV","Air Canada Rouge"],WJA:["WS","WestJet"],TSC:["TS","Air Transat"],POE:["PD","Porter Airlines"],SWG:["WG","Sunwing Airlines"],
+  BAW:["BA","British Airways"],VIR:["VS","Virgin Atlantic"],DLH:["LH","Lufthansa"],AFR:["AF","Air France"],KLM:["KL","KLM"],EIN:["EI","Aer Lingus"],IBE:["IB","Iberia"],
+  CFG:["DE","Condor"],OCN:["4Y","Discover Airlines"],EDW:["WK","Edelweiss"],SWR:["LX","Swiss"],ICE:["FI","Icelandair"],TAP:["TP","TAP Air Portugal"],THY:["TK","Turkish Airlines"],
+  UAE:["EK","Emirates"],QTR:["QR","Qatar Airways"],AMX:["AM","Aeromexico"],VOI:["Y4","Volaris"],VIV:["VB","Viva Aerobus"],AVA:["AV","Avianca"],CMP:["CM","Copa Airlines"],
+  LAN:["LA","LATAM"],BWA:["BW","Caribbean Airlines"],BHS:["UP","Bahamasair"],
+  FDX:["FX","FedEx"],UPS:["5X","UPS"],GTI:["5Y","Atlas Air"],ABX:["GB","ABX Air"],ATN:["8C","Air Transport International"],CKS:["K4","Kalitta Air"],ABD:["","Amerijet"],
+  EJA:["","NetJets"],LXJ:["","Flexjet"]};
+const carrier=p=>AIRLINE_CALL.test(p.call)?AIRLINES[p.call.slice(0,3)]:null;
+// Routes: adsb.lol's route files first, adsbdb as the backup. Each answer becomes a list of stops.
+async function lookRoute(call){
+  const c=routes.get(call);if(c&&(c.done||Date.now()<c.retry))return;routes.set(call,{retry:Date.now()+30000});
+  let v=null,lol=false,db=false;
+  try{const r=await fetch(`https://vrs-standing-data.adsb.lol/routes/${call.slice(0,2)}/${call}.json`);
+    if(r.ok){const st=((await r.json())._airports||[]).filter(a=>a&&a.lat!=null&&a.lon!=null)
+      .map(a=>({iata_code:a.iata||"",icao_code:a.icao||"",municipality:a.location||"",latitude:a.lat,longitude:a.lon}));
+      if(st.length>=2)v={stops:st};lol=true}else if(r.status===404)lol=true}catch{}
+  if(!v)try{const r=await fetch("https://api.adsbdb.com/v0/callsign/"+encodeURIComponent(call));
+    if(r.ok){const f=(await r.json()).response?.flightroute;if(f?.origin&&f.destination)v={...f,stops:[f.origin,f.midpoint,f.destination].filter(Boolean)};db=true}else if(r.status===404)db=true}catch{}
+  routes.set(call,v||(lol&&db)?{done:true,v}:{retry:Date.now()+60000})}
 async function look(cache,key,url,pickFn){
   const c=cache.get(key);if(c&&(c.done||Date.now()<c.retry))return;cache.set(key,{retry:Date.now()+30000});
   try{const r=await fetch(url);if(r.status===404){cache.set(key,{done:true,v:null});return}
     if(!r.ok)throw 0;cache.set(key,{done:true,v:pickFn((await r.json()).response)})}catch{cache.set(key,{retry:Date.now()+60000})}}
 function enrich(p){if(p.hex.startsWith("~"))return; // not a real aircraft address, so nothing to look up
   if(p.hex.startsWith("demo")){if(DEMO_ROUTES[p.call])routes.set(p.call,{done:true,v:DEMO_ROUTES[p.call]});return}
-  if(/^[A-Z]{3}\d/.test(p.call))look(routes,p.call,"https://api.adsbdb.com/v0/callsign/"+encodeURIComponent(p.call),r=>r.flightroute||null);
+  if(AIRLINE_CALL.test(p.call))lookRoute(p.call);
   look(craft,p.hex,"https://api.adsbdb.com/v0/aircraft/"+encodeURIComponent(p.hex),r=>r.aircraft||null)}
 function legOf(p){ // the route database can be out of date, so only show a route that fits where the plane is
-  const f=routes.get(p.call)?.v;if(!f||!f.origin||!f.destination)return null;
-  const stops=[f.origin,f.midpoint,f.destination].filter(Boolean);
+  const f=routes.get(p.call)?.v;if(!f)return null;
+  const stops=f.stops||[f.origin,f.midpoint,f.destination].filter(Boolean);
   for(let i=0;i+1<stops.length;i++){const o=stops[i],d=stops[i+1],
     a=gc(o.latitude,o.longitude,p.lat,p.lon),b=gc(p.lat,p.lon,d.latitude,d.longitude),t=gc(o.latitude,o.longitude,d.latitude,d.longitude);
     if(a+b-t>Math.max(50,t*.12))continue;
@@ -322,15 +351,15 @@ function legOf(p){ // the route database can be out of date, so only show a rout
     if(b<40&&a>80&&p.alt<12000&&p.vr>400)continue;  // climbing away from its supposed destination
     return[o,d]}
   return null}
-const routeReady=p=>!/^[A-Z]{3}\d/.test(p.call)||!!routes.get(p.call)?.done;
-const name=p=>routes.get(p.call)?.v?.callsign_iata||p.call||p.reg||"Unidentified plane";
+const routeReady=p=>!AIRLINE_CALL.test(p.call)||!!routes.get(p.call)?.done;
+const name=p=>{const c=carrier(p);return routes.get(p.call)?.v?.callsign_iata||(c&&c[0]?c[0]+p.call.slice(3):"")||p.call||p.reg||"Unidentified plane"};
 const code=a=>a.iata_code||a.icao_code;
 const city=a=>a.municipality||code(a);
-const airline=p=>routes.get(p.call)?.v?.airline?.name||"";
+const airline=p=>routes.get(p.call)?.v?.airline?.name||carrier(p)?.[1]||"";
 const routeText=p=>{const l=legOf(p);return l?`${code(l[0])} to ${code(l[1])}`:""};
 const label=p=>{const r=routeText(p);return r?` – ${r}`:p.mil?" – military":""};
 // "BOEING 737 MAX 8" -> "Boeing 737 MAX 8"; words with digits or 3 letters or fewer keep their capitals
-const nice=s=>(s||"").replace(/[A-Za-z][A-Za-z'-]*/g,w=>w===w.toUpperCase()&&w.length>3&&!/\d/.test(w)?w[0]+w.slice(1).toLowerCase():w);
+const nice=s=>(s||"").replace(/\bA-(\d{3})/g,"A$1").replace(/[A-Za-z][A-Za-z'-]*/g,w=>w===w.toUpperCase()&&w.length>3&&!/\d/.test(w)?w[0]+w.slice(1).toLowerCase():w);
 // Plain names for type codes, for when the feed only sends the code
 const TYPE_NAMES={"A318":"Airbus A318","A319":"Airbus A319","A320":"Airbus A320","A321":"Airbus A321","A19N":"Airbus A319neo","A20N":"Airbus A320neo","A21N":"Airbus A321neo","A332":"Airbus A330-200","A333":"Airbus A330-300","A338":"Airbus A330-800","A339":"Airbus A330-900","A359":"Airbus A350-900","A35K":"Airbus A350-1000","A388":"Airbus A380","BCS1":"Airbus A220-100","BCS3":"Airbus A220-300","B712":"Boeing 717","B736":"Boeing 737-600","B737":"Boeing 737-700","B738":"Boeing 737-800","B739":"Boeing 737-900","B37M":"Boeing 737 MAX 7","B38M":"Boeing 737 MAX 8","B39M":"Boeing 737 MAX 9","B752":"Boeing 757-200","B753":"Boeing 757-300","B762":"Boeing 767-200","B763":"Boeing 767-300","B764":"Boeing 767-400","B772":"Boeing 777-200","B77L":"Boeing 777-200LR","B77W":"Boeing 777-300ER","B744":"Boeing 747-400","B748":"Boeing 747-8","B788":"Boeing 787-8","B789":"Boeing 787-9","B78X":"Boeing 787-10","MD11":"McDonnell Douglas MD-11","E170":"Embraer 170","E75L":"Embraer 175","E75S":"Embraer 175","E190":"Embraer 190","E195":"Embraer 195","E290":"Embraer E190-E2","CRJ2":"Bombardier CRJ200","CRJ7":"Bombardier CRJ700","CRJ9":"Bombardier CRJ900","DH8D":"Dash 8-400","C152":"Cessna 152","C172":"Cessna 172","C182":"Cessna 182","C206":"Cessna 206","C208":"Cessna Caravan","P28A":"Piper Cherokee","P28R":"Piper Arrow","PA34":"Piper Seneca","SR20":"Cirrus SR20","SR22":"Cirrus SR22","BE36":"Beechcraft Bonanza","R22":"Robinson R22","R44":"Robinson R44","R66":"Robinson R66","B06":"Bell 206","B407":"Bell 407","EC35":"Airbus H135","EC45":"Airbus H145","AS50":"Airbus H125","H60":"Sikorsky Black Hawk","S76":"Sikorsky S-76","A139":"Leonardo AW139","K35R":"Boeing KC-135 Stratotanker","C17":"Boeing C-17 Globemaster III","C130":"Lockheed C-130 Hercules","C30J":"Lockheed C-130J Super Hercules","F16":"F-16 Fighting Falcon","F35":"F-35 Lightning II","P8":"Boeing P-8 Poseidon","KC46":"Boeing KC-46 Pegasus"};
 const tname=p=>p.type&&p.type!==p.t?nice(p.type):TYPE_NAMES[p.t]||"";
@@ -395,7 +424,7 @@ const sideText=k=>{const L=lmk(k);return L.look||(L.name?`Look toward ${L.name}`
 const CORNERS={1:["N","E"],3:["S","E"],5:["S","W"],7:["N","W"]};
 function cornerText(o){const[a,b]=CORNERS[o];return lmk(a).name||lmk(b).name?`${sideText(a)}, toward ${lmk(b).name||"the "+PLAIN[b]}`:`Look ${PLAIN[a]}${PLAIN[b]}`}
 const crossText=(a,b)=>`Start ${lmk(a).name?"at "+lmk(a).name:"to the "+PLAIN[a]}, it's heading ${lmk(b).name?"toward "+lmk(b).name:PLAIN[b]}`;
-const overText=k=>`Go outside and look straight up. It's coming from ${lmk(k).name?"over "+lmk(k).name:"the "+PLAIN[k]}`;
+const overText=k=>`Look straight up. It's coming from ${lmk(k).name?"over "+lmk(k).name:"the "+PLAIN[k]}`;
 // Based on where the plane will be from the house over the next 2 minutes, never on its heading alone
 function predict(p){
   const st=p.lk??={},base={...p,lat:p.nowLat??p.lat,lon:p.nowLon??p.lon},pts=[];
@@ -630,7 +659,7 @@ const compass=t=>DIRS[Math.round(t/45)%8];
 const who=p=>airline(p)||(p.mil?"Military plane":"")||(!/^[A-Z]{3}\d/.test(p.call)?tname(p):"")||name(p);
 function title(p){const l=legOf(p),w=who(p);return l?`${w}, ${city(l[0])} to ${city(l[1])}`:w}
 function setText(id,t){const e=$(id);if(e.textContent!==t)e.textContent=t}
-let factShown="";
+let factShown="",hotHex="",alsoHex="";
 function drawFact(f){const x=f&&factFor(f),yr=f&&/^\d{4}$/.test(String(f.year))?`This one was built in ${f.year}.`:"",sig=f?f.hex+(x?.id||"")+yr:"";
   if(sig===factShown)return;factShown=sig;
   $("fact").hidden=!x&&!yr;$("factText").textContent=x?.text||"";$("factText").hidden=!x;$("built").textContent=yr;$("built").hidden=!yr;
@@ -640,27 +669,33 @@ function tick(){
   const low=all.filter(p=>p.alt<=S.max),over=low.filter(p=>p.dist<=S.rad).sort((a,b)=>a.dist-b.dist),
     soon=low.filter(p=>p.dist>S.rad&&p.tc>0&&p.tc<=LEAD&&p.miss<=S.rad).sort((a,b)=>a.tc-b.tc),
     near=low.slice().sort((a,b)=>a.dist-b.dist)[0];
-  const set=S.lat!=null,stale=Date.now()-lastOK>45000&&fails>0,auto=stale||!set?null:over[0]||soon[0]||near;
+  const set=S.lat!=null,stale=Date.now()-lastOK>45000&&fails>0;
+  // Several at once: lead with the one that gets closest to the house in the next 30 seconds,
+  // and keep it unless another is clearly closer, so the screen doesn't flip back and forth
+  const cands=stale||!set?[]:[...over,...soon].sort((a,b)=>a.near30-b.near30),prev=cands.find(p=>p.hex===hotHex);
+  const hot=prev&&prev.near30<=cands[0].near30+.25?prev:cands[0]||null;hotHex=hot?hot.hex:"";hotNow=!!hot;if(sel&&!planes.has(sel))sel=null;
+  const auto=stale||!set?null:hot||near;
   coverage(set&&!stale&&lastOK&&Date.now()-lastOK<30000);
   if(auto)enrich(auto);
-  if(set&&!stale){const kinds=new Set();[...over,...soon].slice(0,4).forEach(p=>{enrich(p);const k=alertFor(p);if(k)kinds.add(k)});over.forEach(logPass);
+  if(set&&!stale){const kinds=new Set();cands.slice(0,4).forEach(p=>{enrich(p);const k=alertFor(p);if(k)kinds.add(k)});over.forEach(logPass);
     if(kinds.has("sp")){if(S.sp)play("sp")}else if(kinds.has("reg")&&S.snd)play("reg")} // both at once: only the special one
-  const hot=!stale&&set&&(over[0]||soon[0])||null;hotNow=!!hot;if(sel&&!planes.has(sel))sel=null;
   if(hot&&away&&alerted.get(hot.hex)?.t>Date.now()-3000)goHome(); // a new flyover takes the map back
   const picked=sel?planes.get(sel):null,f=picked||auto;if(picked)enrich(picked);
   let chip,head;
   if(!set){chip="Welcome";head="Set your house location to start"}
   else if(stale){chip="Connection problem";head="Can't reach the plane feed. Trying again."}
-  else if(picked){chip=picked===hot?(over.includes(picked)?"Flying over now":"Flying over soon"):"The plane you picked";head=title(picked)}
-  else if(over[0]){chip="Flying over now";head=title(hot)}
-  else if(soon[0]){chip=hot.tc<50?"Flying over in under a minute":`Flying over in about ${Math.max(1,Math.round(hot.tc/60))} min`;head=title(hot)}
+  else if(picked){chip=cands.includes(picked)?(over.includes(picked)?"Flying over now":"Flying over soon"):"The plane you picked";head=title(picked)}
+  else if(hot&&over.includes(hot)){chip="Flying over now";head=title(hot)}
+  else if(hot){chip=hot.tc<50?"Flying over in under a minute":`Flying over in about ${Math.max(1,Math.round(hot.tc/60))} min`;head=title(hot)}
   else if(near){chip="Clear overhead · nearest plane";head=title(near)}
   else{chip=lastOK?"Clear overhead":"Looking for planes";head=lastOK?"Nothing headed this way":"Looking for planes…"}
-  setText("chip",chip);$("chip").classList.toggle("hot",!!hot&&(!picked||picked===hot));setText("headline",head);
+  setText("chip",chip);$("chip").classList.toggle("hot",!!hot&&(!picked||cands.includes(picked)));setText("headline",head);
   const why=f&&set&&!stale?special(f):"";setText("why",why?`Worth a look · ${why}`:"");$("why").hidden=!why;
   document.title=hot?`✈ ${name(hot)} ${chip.toLowerCase()}`:"Plane Watch";
   const w=f&&who(f);setText("sub",f?[w!==name(f)&&name(f),w!==tname(f)&&tname(f)].filter(Boolean).join(" · "):"");
   $("back").hidden=!picked;
+  const other=f&&cands.find(p=>p!==f);$("also").hidden=!other;alsoHex=other?other.hex:"";
+  if(other)setText("also",`Also ${over.includes(other)?"flying over now":"coming"}: ${title(other)}. Show it`);
   $("look").hidden=!f||!set||stale;
   if(f&&set&&!stale){const r=predict(f);setText("lookText",r.text);setText("lookSub",`${r.height} · ${miles(f.dist)} miles from the house`);$("needle").style.transform=`rotate(${r.needle}deg)`}
   const about=f&&set&&!stale?sentence(f):"";
@@ -684,7 +719,7 @@ function read(){for(const k of F){const el=$(k);if(el.value!==""&&el.checkValidi
   if(S.pop&&"Notification"in window&&Notification.permission==="default")Notification.requestPermission();awake()}
 let lock;async function awake(){try{if(S.wake&&document.visibilityState==="visible")lock=await navigator.wakeLock.request("screen");else{await lock?.release();lock=null}}catch{}}
 document.addEventListener("visibilitychange",awake);
-$("open").onclick=show;$("back").onclick=()=>{sel=null;tick()};$("cancel").onclick=()=>$("dlg").close();
+$("open").onclick=show;$("back").onclick=()=>{sel=null;tick()};$("also").onclick=()=>{if(alsoHex){sel=alsoHex===hotHex?null:alsoHex;tick()}};$("cancel").onclick=()=>$("dlg").close();
 for(const b of document.querySelectorAll(".tst"))b.onclick=()=>play(b.dataset.snd);
 $("save").onclick=()=>{read();$("dlg").close();moved()};
 $("pickBtn").onclick=()=>{read();save();$("dlg").close();if(map){picking=true;$("pick").hidden=false;$("map").style.cursor="crosshair"}};
@@ -724,7 +759,7 @@ let version=null;
 async function checkVersion(){try{const r=await fetch("/version",{cache:"no-store"});if(!r.ok)return;const v=(await r.json()).version;
   if(!v)return;if(version==null)version=v;else if(v!==version&&!document.querySelector("dialog[open]")&&!picking)location.reload()}catch{}}
 if(LOCAL){checkVersion();setInterval(checkVersion,60000)}
-Object.assign(PW,{S:()=>S,planes,predict,sentence,special,pickFact,factFor,parseFAA,recapLines,days:()=>days,visits:()=>visits,emerg,faa:()=>faa,
+Object.assign(PW,{S:()=>S,planes,hot:()=>hotHex,also:()=>alsoHex,lookRoute,legOf,airline,name,predict,sentence,special,pickFact,factFor,parseFAA,recapLines,days:()=>days,visits:()=>visits,emerg,faa:()=>faa,
   measure,tick,cleanSetup,decodeSetup,goHome,away:()=>away,FX:()=>FX,routes,countPass,dayRec,saveDays,lmk});
 drawLog();awake();if(!readSetup()&&S.lat==null)show();tick();
 // A worker keeps the clock running at full speed when this tab is in the background
