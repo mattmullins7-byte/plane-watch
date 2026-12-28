@@ -86,6 +86,10 @@ Flyovers always outrank emergency and airport alerts. Each alert type has its ow
 - **adsbdb.com**: routes and photos, called from the page. Routes can be outdated, so keep the `legOf()` check that hides routes that don't fit.
 - Ruled out: airplanes.live (paid only), adsb.lol (500/day limit), Planespotters photos (closed to new users).
 - **LiveATC** bans third-party use of its audio. Link only.
+- **Map tiles (checked 2026-12-28, all load from localhost):** satellite = USGS National Map `USGSImageryOnly` (public domain; native zoom 16; credit "USDA, USGS The National Map"; open water has a few blank tiles). Dark = Stadia `alidade_smooth_dark` (free non-commercial; no key from localhost; public hosting would need a free Stadia account + domain). Street = OpenStreetMap standard (light use OK; keep credit visible; never prefetch). Ruled out: CARTO (needs key), Esri (terms unreadable), EOX (no confirmed XYZ URL).
+
+## Design (Phase 2: "Field Guide", chosen by Matt)
+Map fills the left; the plane's story on the right (Dad is used to Flightradar24's split). Paper #F4EFE6, card #FFFDF8, ink #1F1C17, soft #6B6358, line #DDD4C4, rust #9A3F1B (chip, accents), flame #E2643A (alert plane on map). Fraunces for headings, Source Sans 3 for text. Under 820 px wide it stacks: headline, where to look, map, details. Never blue, magenta or pale green. Mockups: https://claude.ai/artifact/4Qgo99iH2YiecjhMNMdfNn
 
 ## Rules
 - The repo and site may be public. Never commit or log a home address, coordinates, landmarks or keys.
@@ -97,6 +101,7 @@ Flyovers always outrank emergency and airport alerts. Each alert type has its ow
 - Test every change, including all 8 directions, crossings and an overhead pass. Tell Matt what couldn't be verified live.
 
 ## Privacy
+- Stage files by name; never `git add -A`. A stray `PlaneWatch/` copy of the original zip (with the old real-area demo location) sits in the repo folder and is gitignored. Run the privacy grep on staged files before every commit.
 - Real landmarks live only in `private/` (gitignored). Never copy them into the repo, this file, commit messages, logs or tool output shared elsewhere.
 - Demo mode uses a made-up location (downtown Tampa) and made-up landmarks.
 
