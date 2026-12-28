@@ -1,7 +1,7 @@
 # Builds dist/PlaneWatch.zip, the one download Dad needs:
-#   PlaneWatch/Install Plane Watch.bat
-#   PlaneWatch/README.txt
-#   PlaneWatch/files/...   (helper, start file, uninstaller, icon, page)
+#   Install Plane Watch.bat   (at the top of the zip: Extract All makes the folder)
+#   README.txt
+#   files/...   (helper, start file, uninstaller, icon, page)
 $ErrorActionPreference = 'Stop'
 $root = Split-Path $PSScriptRoot -Parent
 & (Join-Path $PSScriptRoot 'make-manifest.ps1') -Check
@@ -21,5 +21,5 @@ foreach ($f in 'helper.ps1', 'Start Plane Watch.bat', 'Uninstall Plane Watch.bat
 foreach ($f in 'planewatch.html', 'facts.json', 'manifest.json') { Copy-Item (Join-Path $root "app/$f") (Join-Path $files 'app') }
 
 $zip = Join-Path $dist 'PlaneWatch.zip'
-Compress-Archive -Path $stage -DestinationPath $zip
+Compress-Archive -Path (Join-Path $stage "*") -DestinationPath $zip   # files at the top, so "Extract All" gives one folder with the installer inside
 Write-Host "Built $zip"
