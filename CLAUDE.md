@@ -19,6 +19,7 @@ A page Matt's dad leaves open on his Windows laptop in Tampa. It tells him when 
 
 ## Plan
 1. **Prove the hosting.** Code on GitHub, auto-deployed to a free Cloudflare Worker that serves the page and replaces the helpers as the data relay. First a tiny Worker that only fetches adsb.fi, run 10+ minutes. A cloud test once got a 403. If adsb.fi blocks the Worker, do NOT work around it: tell Matt and switch to the backup plan.
+   - **Result (2026-12-28): FAILED.** Probe Worker (`probe/`) got HTTP 403 on 24 of 24 checks over 11 minutes (Cloudflare ATL, replies in 2-25 ms). adsb.fi itself sits behind Cloudflare and refuses requests from Workers; the same request from Matt's home connection returns 200. Treated as deliberate; no workaround attempted. We're on the **backup plan** below.
 2. **Redesign.** Current look is rudimentary; Matt dislikes the colors (blue, magenta, pale green) and the map. Show 3 different mockups before building. Readable across a room on a laptop; works on a phone. Map switcher: satellite, dark, street. Check each tile source loads and its terms allow this use. Keep credits.
 3. **Made for Dad.** Where to look (landmarks), plain-English sentence, fun facts, two tones, daily recap. Details below.
 4. **Worldwide emergencies** (off by default).
