@@ -4,6 +4,10 @@ A page Matt's dad leaves open on his Windows laptop in Tampa. It tells him when 
 
 **Audience:** Dad isn't technical and isn't a plane nerd. He hears planes and wonders what they are. Everything on screen is plain English, no jargon.
 
+**Dad's device:** a Windows PC. Mac support isn't needed; don't spend effort on `helper.py` or the Mac start file.
+
+**Accounts:** only Matt has Cloudflare and GitHub accounts. Dad never signs in to anything; he just opens a bookmarked link.
+
 **How we work:** one phase at a time. Stop for Matt's OK after each phase. Matt does all account sign-ins; walk him through them step by step.
 
 ## Current files (the original local version)
