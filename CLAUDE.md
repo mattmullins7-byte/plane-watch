@@ -24,6 +24,8 @@ Dad runs a local helper; the page and facts file update themselves from this pub
   - `uninstall.ps1` / `Uninstall Plane Watch.bat`: removes everything; refuses to delete a folder not named PlaneWatch containing helper.ps1.
 - `tools/`: `make-manifest.ps1` (`-Check` to verify), `make-zip.ps1` (builds `dist/PlaneWatch.zip`), `make-icon.ps1`.
 - **Installer releases:** push a tag `vX.Y.Z` and `release.yml` publishes the zip. Permanent link: https://github.com/mattmullins7-byte/plane-watch/releases/latest/download/PlaneWatch.zip
+- **Released:** v1.0.0 on 2026-12-28 (the installer Dad gets). Verified end to end: a live GitHub update reached a test install in ~30 s; the zip from the permanent link installs and runs.
+- Run repo scripts with `powershell -NoProfile -ExecutionPolicy Bypass -File ...` (scripts are blocked by default on this PC).
 - **Testing env vars for the helper:** `PLANEWATCH_NOOPEN=1` (don't open a browser), `PLANEWATCH_UPDATE_BASE=<url of a folder like app/>` (update from there instead of GitHub), `PLANEWATCH_CHECK_SECONDS=15`, `PLANEWATCH_FEED=<url>`. Test installs with `install.ps1 -Target <scratch>\PlaneWatch -Desktop/-Startup/-Programs <scratch dirs> -NoRegistry -NoLaunch -Quiet`.
 - The page treats any host other than localhost/127.0.0.1 as demo mode. `localhost:8757/?demo` runs simulated planes.
 
