@@ -8,7 +8,7 @@ A page Matt's dad leaves open on his Windows laptop in Tampa. It tells him when 
 
 **Accounts:** only Matt has Cloudflare and GitHub accounts. Dad never signs in to anything; he just opens a bookmarked link.
 
-**How we work:** one phase at a time. Stop for Matt's OK after each phase. Matt does all account sign-ins; walk him through them step by step.
+**How we work:** one phase at a time. Stop for Matt's OK after each phase. (On 2026-12-28 Matt said to build Phases 3-5 in one go while he slept; all five phases are now built.) Matt does all account sign-ins; walk him through them step by step.
 
 ## How it's built (backup plan, since Phase 1 failed)
 Dad runs a local helper; the page and facts file update themselves from this public GitHub repo (`mattmullins7-byte/plane-watch`).
@@ -22,12 +22,15 @@ Dad runs a local helper; the page and facts file update themselves from this pub
   - Updates: asks the GitHub API for the newest commit on `main`, downloads `app/` at that exact commit from raw.githubusercontent.com, checks it against the manifest, swaps it in. Falls back to the current copy, then to `bundled/` (the copy from install).
   - `install.ps1` / `Install Plane Watch.bat`: copies to `%LOCALAPPDATA%\Programs\PlaneWatch`, desktop + Start menu icons, Apps list entry (HKCU), asks about starting with Windows. No admin. Re-running updates in place.
   - `uninstall.ps1` / `Uninstall Plane Watch.bat`: removes everything; refuses to delete a folder not named PlaneWatch containing helper.ps1.
-- `tools/`: `make-manifest.ps1` (`-Check` to verify), `make-zip.ps1` (builds `dist/PlaneWatch.zip`), `make-icon.ps1`.
+- `tools/`: `make-manifest.ps1` (`-Check` to verify), `make-zip.ps1` (builds `dist/PlaneWatch.zip`), `make-icon.ps1`, `make-setup-link.ps1` (reads `private/setup.local.json`, writes the link to `private/setup-link.txt`, never prints it).
 - **Installer releases:** push a tag `vX.Y.Z` and `release.yml` publishes the zip. Permanent link: https://github.com/mattmullins7-byte/plane-watch/releases/latest/download/PlaneWatch.zip
 - **Released:** v1.0.0 on 2026-12-28 (the installer Dad gets). Verified end to end: a live GitHub update reached a test install in ~30 s; the zip from the permanent link installs and runs.
 - Run repo scripts with `powershell -NoProfile -ExecutionPolicy Bypass -File ...` (scripts are blocked by default on this PC).
 - **Testing env vars for the helper:** `PLANEWATCH_NOOPEN=1` (don't open a browser), `PLANEWATCH_UPDATE_BASE=<url of a folder like app/>` (update from there instead of GitHub), `PLANEWATCH_CHECK_SECONDS=15`, `PLANEWATCH_FEED=<url>`. Test installs with `install.ps1 -Target <scratch>\PlaneWatch -Desktop/-Startup/-Programs <scratch dirs> -NoRegistry -NoLaunch -Quiet`.
-- The page treats any host other than localhost/127.0.0.1 as demo mode. `localhost:8757/?demo` runs simulated planes.
+- The page treats any host other than localhost/127.0.0.1 as demo mode. `localhost:8757/?demo` runs simulated planes, made-up landmarks, a demo emergency (plus a one-off 7600 that must NOT alert), demo FAA items and two made-up past days. Demo keeps its own storage keys (suffix `demo`), so it never touches real settings.
+- **Page storage (localStorage, his browser only):** `pw` settings (incl. landmarks `lm.N/E/S/W.{name,look}`), `pwlog` today's list, `pwdays` daily recap (60 days), `pwvisits` repeat visitors per month, `pwfacts` which facts were shown.
+- **Tests:** a mock helper (node, serves `app/` and scripted `/planes`, `/sqk`, `/faa`, `/version`) on another port + puppeteer-core with Chrome. Never stop Matt's own installed helper on 8757 to test.
+- **Facts:** `app/facts.json` has `seats` (wording that follows "with"), `aliases` (type code to fact pools), `facts` (pools `type:*`, `airline:<ICAO prefix>`, `airport:<IATA>`, `group:military|helicopter`; each `{id,text,source}`). `FACTS.md` is the human review list. Only facts found word-for-word on the source; no records, rankings, counts that change, or accidents. Spirit is left out (stopped flying 2026-05-02).
 
 ## Plan
 1. **Prove the hosting.** Code on GitHub, auto-deployed to a free Cloudflare Worker that serves the page and replaces the helpers as the data relay. First a tiny Worker that only fetches adsb.fi, run 10+ minutes. A cloud test once got a 403. If adsb.fi blocks the Worker, do NOT work around it: tell Matt and switch to the backup plan.
@@ -36,6 +39,8 @@ Dad runs a local helper; the page and facts file update themselves from this pub
 3. **Made for Dad.** Where to look (landmarks), plain-English sentence, fun facts, two tones, daily recap. Details below.
 4. **Worldwide emergencies** (off by default).
 5. **Airport alerts** (off by default).
+
+**Phases 3-5 built and pushed 2026-12-28** (96 automated browser checks pass: all 8 directions with and without landmarks, crossings, overhead passes, no-flicker, tones, setup link, recap, emergencies, FAA parsing incl. partial-closure filter, self-reload; plus a live run through the real helper). Not verifiable here: real sound output, real pop-ups, a real emergency or ground stop in the live feeds, Dad's laptop. Waiting on Matt: review `FACTS.md`, check the wording in `private/setup.local.json`, add the house location, then make the setup link.
 
 ### Phase 3: where to look
 - Landmarks for each side of the house (N/E/S/W) are PRIVATE. See Privacy rules.

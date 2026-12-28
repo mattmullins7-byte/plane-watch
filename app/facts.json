@@ -1,4 +1,1193 @@
 {
-  "about": "Fun facts for Plane Watch. Filled in during Phase 3; every fact keeps its source link.",
-  "facts": []
+ "about": "Fun facts for Plane Watch. Every fact and seat count keeps the link it was checked against. Records, rankings and numbers that change were left out.",
+ "seats": {
+  "B38M": "160 to 180 seats",
+  "B736": "between 108 and 215 seats, depending on the model",
+  "B737": "between 108 and 215 seats, depending on the model",
+  "B738": "between 108 and 215 seats, depending on the model",
+  "B739": "between 108 and 215 seats, depending on the model",
+  "A319": "120 to 150 seats",
+  "A320": "150 to 180 seats",
+  "A20N": "150 to 180 seats",
+  "A321": "180 to 220 seats",
+  "A21N": "180 to 220 seats",
+  "BCS1": "100 to 120 seats",
+  "BCS3": "120 to 160 seats",
+  "E75L": "about 76 seats",
+  "E75S": "about 76 seats",
+  "CRJ9": "up to 90 seats",
+  "B752": "about 200 seats",
+  "B763": "about 270 seats",
+  "B772": "300 to 375 seats",
+  "B77W": "350 to 425 seats",
+  "B788": "200 to 275 seats",
+  "B789": "250 to 325 seats",
+  "B78X": "300 to 375 seats",
+  "A332": "about 250 seats",
+  "A333": "about 280 seats",
+  "A338": "up to 257 seats",
+  "A339": "up to 287 seats",
+  "C172": "4 seats",
+  "C182": "4 seats",
+  "P28A": "2 or 4 seats",
+  "P28R": "2 or 4 seats",
+  "SR22": "room for a pilot and up to 4 passengers",
+  "R44": "room for a pilot and 3 passengers",
+  "B407": "seats for 2 crew and 5 passengers",
+  "EC35": "room for a pilot and up to 5 passengers",
+  "EC45": "room for up to 9 passengers and 2 crew",
+  "AS50": "room for 4 to 6 passengers"
+ },
+ "seatSources": {
+  "B38M": "https://www.boeing.com/commercial/737max",
+  "B736": "https://en.wikipedia.org/wiki/Boeing_737_Next_Generation",
+  "B737": "https://en.wikipedia.org/wiki/Boeing_737_Next_Generation",
+  "B738": "https://en.wikipedia.org/wiki/Boeing_737_Next_Generation",
+  "B739": "https://en.wikipedia.org/wiki/Boeing_737_Next_Generation",
+  "A319": "https://www.airbus.com/en/products-services/commercial-aircraft/passenger-aircraft/a320-family",
+  "A320": "https://www.airbus.com/en/products-services/commercial-aircraft/passenger-aircraft/a320-family",
+  "A20N": "https://www.airbus.com/en/products-services/commercial-aircraft/passenger-aircraft/a320-family",
+  "A321": "https://www.airbus.com/en/products-services/commercial-aircraft/passenger-aircraft/a320-family",
+  "A21N": "https://www.airbus.com/en/products-services/commercial-aircraft/passenger-aircraft/a320-family",
+  "BCS1": "https://www.airbus.com/en/products-services/commercial-aircraft/passenger-aircraft/a220-family",
+  "BCS3": "https://www.airbus.com/en/products-services/commercial-aircraft/passenger-aircraft/a220-family",
+  "E75L": "https://en.wikipedia.org/wiki/Embraer_E-Jet_family",
+  "E75S": "https://en.wikipedia.org/wiki/Embraer_E-Jet_family",
+  "CRJ9": "https://en.wikipedia.org/wiki/Bombardier_CRJ",
+  "B752": "https://en.wikipedia.org/wiki/Boeing_757",
+  "B763": "https://en.wikipedia.org/wiki/Boeing_767",
+  "B772": "https://www.boeing.com/commercial/777",
+  "B77W": "https://www.boeing.com/commercial/777",
+  "B788": "https://www.boeing.com/commercial/787",
+  "B789": "https://www.boeing.com/commercial/787",
+  "B78X": "https://www.boeing.com/commercial/787",
+  "A332": "https://en.wikipedia.org/wiki/Airbus_A330",
+  "A333": "https://en.wikipedia.org/wiki/Airbus_A330",
+  "A338": "https://www.airbus.com/en/products-services/commercial-aircraft/passenger-aircraft/a330-family",
+  "A339": "https://www.airbus.com/en/products-services/commercial-aircraft/passenger-aircraft/a330-family",
+  "C172": "https://en.wikipedia.org/wiki/Cessna_172",
+  "C182": "https://en.wikipedia.org/wiki/Cessna_182_Skylane",
+  "P28A": "https://en.wikipedia.org/wiki/Piper_PA-28_Cherokee",
+  "P28R": "https://en.wikipedia.org/wiki/Piper_PA-28_Cherokee",
+  "SR22": "https://cirrusaircraft.com/aircraft/sr22/",
+  "R44": "https://en.wikipedia.org/wiki/Robinson_R44",
+  "B407": "https://en.wikipedia.org/wiki/Bell_407",
+  "EC35": "https://en.wikipedia.org/wiki/Airbus_H135",
+  "EC45": "https://en.wikipedia.org/wiki/Airbus_H145",
+  "AS50": "https://en.wikipedia.org/wiki/Eurocopter_AS350_%C3%89cureuil"
+ },
+ "aliases": {
+  "B38M": [
+   "type:737max",
+   "type:737"
+  ],
+  "B39M": [
+   "type:737max",
+   "type:737"
+  ],
+  "B37M": [
+   "type:737max",
+   "type:737"
+  ],
+  "B736": [
+   "type:737"
+  ],
+  "B737": [
+   "type:737"
+  ],
+  "B738": [
+   "type:737"
+  ],
+  "B739": [
+   "type:737"
+  ],
+  "A318": [
+   "type:a320"
+  ],
+  "A319": [
+   "type:a320"
+  ],
+  "A320": [
+   "type:a320"
+  ],
+  "A321": [
+   "type:a320"
+  ],
+  "A20N": [
+   "type:a320"
+  ],
+  "A21N": [
+   "type:a320"
+  ],
+  "A19N": [
+   "type:a320"
+  ],
+  "BCS1": [
+   "type:a220"
+  ],
+  "BCS3": [
+   "type:a220"
+  ],
+  "E75L": [
+   "type:e175"
+  ],
+  "E75S": [
+   "type:e175"
+  ],
+  "CRJ2": [
+   "type:crj"
+  ],
+  "CRJ7": [
+   "type:crj"
+  ],
+  "CRJ9": [
+   "type:crj"
+  ],
+  "CRJX": [
+   "type:crj"
+  ],
+  "B752": [
+   "type:757"
+  ],
+  "B753": [
+   "type:757"
+  ],
+  "B762": [
+   "type:767"
+  ],
+  "B763": [
+   "type:767"
+  ],
+  "B764": [
+   "type:767"
+  ],
+  "B772": [
+   "type:777"
+  ],
+  "B773": [
+   "type:777"
+  ],
+  "B77W": [
+   "type:777"
+  ],
+  "B77L": [
+   "type:777"
+  ],
+  "B788": [
+   "type:787"
+  ],
+  "B789": [
+   "type:787"
+  ],
+  "B78X": [
+   "type:787"
+  ],
+  "A332": [
+   "type:a330"
+  ],
+  "A333": [
+   "type:a330"
+  ],
+  "A338": [
+   "type:a330"
+  ],
+  "A339": [
+   "type:a330"
+  ],
+  "C172": [
+   "type:c172"
+  ],
+  "C182": [
+   "type:c182"
+  ],
+  "P28A": [
+   "type:pa28"
+  ],
+  "P28B": [
+   "type:pa28"
+  ],
+  "P28R": [
+   "type:pa28"
+  ],
+  "P28T": [
+   "type:pa28"
+  ],
+  "SR22": [
+   "type:sr22"
+  ],
+  "S22T": [
+   "type:sr22"
+  ],
+  "K35R": [
+   "type:kc135"
+  ],
+  "C17": [
+   "type:c17"
+  ],
+  "C130": [
+   "type:c130"
+  ],
+  "C30J": [
+   "type:c130"
+  ],
+  "F16": [
+   "type:f16"
+  ],
+  "H60": [
+   "type:h60"
+  ],
+  "R44": [
+   "type:r44"
+  ],
+  "EC35": [
+   "type:h135"
+  ],
+  "EC45": [
+   "type:h145"
+  ],
+  "B407": [
+   "type:b407"
+  ],
+  "AS50": [
+   "type:as350"
+  ]
+ },
+ "facts": {
+  "type:737": [
+   {
+    "id": "7371",
+    "text": "The 737 was first designed for short trips on routes that were too small for the bigger Boeing 727.",
+    "source": "https://en.wikipedia.org/wiki/Boeing_737"
+   },
+   {
+    "id": "7372",
+    "text": "The very first 737 flew in April 1967.",
+    "source": "https://en.wikipedia.org/wiki/Boeing_737"
+   },
+   {
+    "id": "7373",
+    "text": "Engineer Joe Sutter moved the 737's engines onto the wings, which made the whole plane lighter.",
+    "source": "https://en.wikipedia.org/wiki/Boeing_737"
+   }
+  ],
+  "type:737max": [
+   {
+    "id": "737max1",
+    "text": "The zigzag edge on the back of the engine covers is called a chevron. Boeing says the idea came from the 787 Dreamliner.",
+    "source": "https://www.boeing.com/commercial/737max"
+   }
+  ],
+  "type:a320": [
+   {
+    "id": "a3201",
+    "text": "The first A320 flew on February 22, 1987.",
+    "source": "https://www.airbus.com/en/products-services/commercial-aircraft/passenger-aircraft/a320-family"
+   },
+   {
+    "id": "a3202",
+    "text": "A320 pilots don't have a steering yoke. They fly with a small side stick, a bit like a joystick.",
+    "source": "https://www.airbus.com/en/products-services/commercial-aircraft/passenger-aircraft/a320-family"
+   },
+   {
+    "id": "a3203",
+    "text": "The A320 was the first airliner with fully digital \"fly-by-wire\" controls: the pilot's stick sends signals to a computer instead of pulling cables.",
+    "source": "https://www.airbus.com/en/products-services/commercial-aircraft/passenger-aircraft/a320-family"
+   },
+   {
+    "id": "a3204",
+    "text": "The A319, A320 and A321 have the same cockpit, so one pilot license covers all of them.",
+    "source": "https://www.airbus.com/en/products-services/commercial-aircraft/passenger-aircraft/a320-family"
+   }
+  ],
+  "type:a220": [
+   {
+    "id": "a2201",
+    "text": "The A220 was first designed by Bombardier, under the name C Series.",
+    "source": "https://www.airbus.com/en/products-services/commercial-aircraft/passenger-aircraft/a220-family"
+   },
+   {
+    "id": "a2202",
+    "text": "The A220 first flew in September 2013.",
+    "source": "https://www.airbus.com/en/products-services/commercial-aircraft/passenger-aircraft/a220-family"
+   },
+   {
+    "id": "a2203",
+    "text": "Seats on the A220 are two on one side and three on the other, so most people get a window or an aisle.",
+    "source": "https://www.airbus.com/en/products-services/commercial-aircraft/passenger-aircraft/a220-family"
+   }
+  ],
+  "type:e175": [
+   {
+    "id": "e1751",
+    "text": "The first E175 flew in June 2003.",
+    "source": "https://en.wikipedia.org/wiki/Embraer_E-Jet_family"
+   },
+   {
+    "id": "e1752",
+    "text": "The E175 is a stretched E170, about 6 feet longer.",
+    "source": "https://en.wikipedia.org/wiki/Embraer_E-Jet_family"
+   },
+   {
+    "id": "e1753",
+    "text": "The E175 has four seats across, two on each side of the aisle, so there are no middle seats.",
+    "source": "https://en.wikipedia.org/wiki/Embraer_E-Jet_family"
+   }
+  ],
+  "type:crj": [
+   {
+    "id": "crj1",
+    "text": "CRJ stands for Canadair Regional Jet.",
+    "source": "https://en.wikipedia.org/wiki/Bombardier_CRJ"
+   },
+   {
+    "id": "crj2",
+    "text": "The CRJ was developed from the Challenger, a business jet.",
+    "source": "https://en.wikipedia.org/wiki/Bombardier_CRJ"
+   },
+   {
+    "id": "crj3",
+    "text": "The first CRJ flew on May 10, 1991.",
+    "source": "https://en.wikipedia.org/wiki/Bombardier_CRJ"
+   }
+  ],
+  "type:757": [
+   {
+    "id": "7571",
+    "text": "The 757 first flew on February 19, 1982.",
+    "source": "https://en.wikipedia.org/wiki/Boeing_757"
+   },
+   {
+    "id": "7572",
+    "text": "Computers drew more than a third of the 757's design drawings.",
+    "source": "https://en.wikipedia.org/wiki/Boeing_757"
+   },
+   {
+    "id": "7573",
+    "text": "Pilots trained on the 757 could be cleared to fly the bigger 767 after just a short course.",
+    "source": "https://en.wikipedia.org/wiki/Boeing_757"
+   }
+  ],
+  "type:767": [
+   {
+    "id": "7671",
+    "text": "The first 767 flew on September 26, 1981.",
+    "source": "https://en.wikipedia.org/wiki/Boeing_767"
+   },
+   {
+    "id": "7672",
+    "text": "The 767 was Boeing's first wide jet built for a crew of just two pilots, with screens instead of dials.",
+    "source": "https://en.wikipedia.org/wiki/Boeing_767"
+   },
+   {
+    "id": "7673",
+    "text": "Boeing made the 767's body wider than a 707 but narrower than a 747.",
+    "source": "https://en.wikipedia.org/wiki/Boeing_767"
+   }
+  ],
+  "type:777": [
+   {
+    "id": "7771",
+    "text": "The 777 first flew on June 12, 1994.",
+    "source": "https://en.wikipedia.org/wiki/Boeing_777"
+   },
+   {
+    "id": "7772",
+    "text": "The 777 was designed entirely on computers.",
+    "source": "https://en.wikipedia.org/wiki/Boeing_777"
+   },
+   {
+    "id": "7773",
+    "text": "The 777 was the first Boeing airliner where the controls send electronic signals instead of pulling cables.",
+    "source": "https://en.wikipedia.org/wiki/Boeing_777"
+   }
+  ],
+  "type:787": [
+   {
+    "id": "7871",
+    "text": "The 787 Dreamliner first flew on December 15, 2009.",
+    "source": "https://en.wikipedia.org/wiki/Boeing_787_Dreamliner"
+   },
+   {
+    "id": "7872",
+    "text": "The 787's body is built from big one-piece barrels made of composite material.",
+    "source": "https://en.wikipedia.org/wiki/Boeing_787_Dreamliner"
+   },
+   {
+    "id": "7873",
+    "text": "The name \"Dreamliner\" was picked in a public naming contest in 2003.",
+    "source": "https://en.wikipedia.org/wiki/Boeing_787_Dreamliner"
+   }
+  ],
+  "type:a330": [
+   {
+    "id": "a3301",
+    "text": "The A330 can fly very long trips, like Rome to Los Angeles, without stopping.",
+    "source": "https://www.airbus.com/en/products-services/commercial-aircraft/passenger-aircraft/a330-family"
+   },
+   {
+    "id": "a3302",
+    "text": "The A330-300 was the first A330 to carry passengers, in 1994.",
+    "source": "https://www.airbus.com/en/products-services/commercial-aircraft/passenger-aircraft/a330-family"
+   }
+  ],
+  "type:c172": [
+   {
+    "id": "c1721",
+    "text": "The Cessna 172 first flew on June 12, 1955.",
+    "source": "https://en.wikipedia.org/wiki/Cessna_172"
+   },
+   {
+    "id": "c1722",
+    "text": "The 172 started out as a version of the older Cessna 170, with a nose wheel instead of a tail wheel.",
+    "source": "https://en.wikipedia.org/wiki/Cessna_172"
+   },
+   {
+    "id": "c1723",
+    "text": "\"Skyhawk\" started out as the name of a trim package for the 172.",
+    "source": "https://en.wikipedia.org/wiki/Cessna_172"
+   },
+   {
+    "id": "c1724",
+    "text": "Lots of pilots learn to fly in a Cessna 172.",
+    "source": "https://en.wikipedia.org/wiki/Cessna_172"
+   }
+  ],
+  "type:c182": [
+   {
+    "id": "c1821",
+    "text": "The Cessna 182 first flew on September 10, 1955.",
+    "source": "https://en.wikipedia.org/wiki/Cessna_182_Skylane"
+   },
+   {
+    "id": "c1822",
+    "text": "The \"Skylane\" name first appeared on the deluxe 1958 model.",
+    "source": "https://en.wikipedia.org/wiki/Cessna_182_Skylane"
+   },
+   {
+    "id": "c1823",
+    "text": "The 182's high wing keeps it steady at low speeds, which is why skydiving outfits like it.",
+    "source": "https://en.wikipedia.org/wiki/Cessna_182_Skylane"
+   }
+  ],
+  "type:pa28": [
+   {
+    "id": "pa281",
+    "text": "The Piper Cherokee first flew on January 14, 1960.",
+    "source": "https://en.wikipedia.org/wiki/Piper_PA-28_Cherokee"
+   },
+   {
+    "id": "pa282",
+    "text": "Pilots call the Cherokee's straight wing the \"Hershey Bar\" wing, because it looks like the candy bar.",
+    "source": "https://en.wikipedia.org/wiki/Piper_PA-28_Cherokee"
+   },
+   {
+    "id": "pa283",
+    "text": "The Cherokee has one door, on the right side. You step up onto the wing to get in.",
+    "source": "https://en.wikipedia.org/wiki/Piper_PA-28_Cherokee"
+   }
+  ],
+  "type:sr22": [
+   {
+    "id": "sr221",
+    "text": "Every Cirrus plane carries a parachute big enough to lower the whole airplane to the ground.",
+    "source": "https://cirrusaircraft.com/aircraft/sr22/"
+   },
+   {
+    "id": "sr222",
+    "text": "The Cirrus wing uses a design developed with NASA that makes it harder to spin out of control.",
+    "source": "https://cirrusaircraft.com/aircraft/sr22/"
+   }
+  ],
+  "type:kc135": [
+   {
+    "id": "kc1351",
+    "text": "The KC-135 is a flying gas station: it refuels other planes in midair, so fighter jets can stay up for hours instead of minutes.",
+    "source": "https://en.wikipedia.org/wiki/Boeing_KC-135_Stratotanker"
+   },
+   {
+    "id": "kc1352",
+    "text": "The KC-135's refueling operator lies face-down in the back of the plane and steers the fuel boom while looking out a window.",
+    "source": "https://en.wikipedia.org/wiki/Boeing_KC-135_Stratotanker"
+   },
+   {
+    "id": "kc1353",
+    "text": "The KC-135 joined the Air Force in 1957.",
+    "source": "https://en.wikipedia.org/wiki/Boeing_KC-135_Stratotanker"
+   },
+   {
+    "id": "kc1354",
+    "text": "MacDill Air Force Base in Tampa has two squadrons that fly KC-135 tankers.",
+    "source": "https://en.wikipedia.org/wiki/MacDill_Air_Force_Base"
+   }
+  ],
+  "type:c17": [
+   {
+    "id": "c171",
+    "text": "The C-17 is a big cargo jet that carries troops and supplies all over the world, and also does medical flights and air drops.",
+    "source": "https://en.wikipedia.org/wiki/Boeing_C-17_Globemaster_III"
+   },
+   {
+    "id": "c172",
+    "text": "The first C-17 flew on September 15, 1991.",
+    "source": "https://en.wikipedia.org/wiki/Boeing_C-17_Globemaster_III"
+   }
+  ],
+  "type:c130": [
+   {
+    "id": "c1301",
+    "text": "The C-130 can take off and land on rough dirt strips, not just paved runways.",
+    "source": "https://en.wikipedia.org/wiki/Lockheed_C-130_Hercules"
+   },
+   {
+    "id": "c1302",
+    "text": "Troops call the C-130 the \"Herk\" or the \"Herky Bird.\"",
+    "source": "https://en.wikipedia.org/wiki/Lockheed_C-130_Hercules"
+   },
+   {
+    "id": "c1303",
+    "text": "The C-130 is named after Hercules, the strongman of Greek myth.",
+    "source": "https://en.wikipedia.org/wiki/Lockheed_C-130_Hercules"
+   },
+   {
+    "id": "c1304",
+    "text": "The first C-130 flew on August 23, 1954.",
+    "source": "https://en.wikipedia.org/wiki/Lockheed_C-130_Hercules"
+   }
+  ],
+  "type:noaa": [
+   {
+    "id": "noaa1",
+    "text": "NOAA's hurricane hunter planes fly right into storms and drop small weather sensors into them.",
+    "source": "https://en.wikipedia.org/wiki/Lockheed_WP-3D_Orion"
+   },
+   {
+    "id": "noaa2",
+    "text": "NOAA's two big hurricane hunters are nicknamed Miss Piggy and Kermit, and their jet is named Gonzo.",
+    "source": "https://en.wikipedia.org/wiki/Lockheed_WP-3D_Orion"
+   },
+   {
+    "id": "noaa3",
+    "text": "The hurricane hunters aren't specially strengthened for storms, even though they fly straight into them.",
+    "source": "https://en.wikipedia.org/wiki/Lockheed_WP-3D_Orion"
+   },
+   {
+    "id": "noaa4",
+    "text": "NOAA has an aircraft center at Lakeland Linder airport, east of Tampa, where its hurricane hunters are kept.",
+    "source": "https://en.wikipedia.org/wiki/Lakeland_Linder_International_Airport"
+   }
+  ],
+  "type:f16": [
+   {
+    "id": "f161",
+    "text": "Pilots and crews call the F-16 the \"Viper.\"",
+    "source": "https://en.wikipedia.org/wiki/General_Dynamics_F-16_Fighting_Falcon"
+   },
+   {
+    "id": "f162",
+    "text": "The F-16's first flight was an accident: during a fast taxi test on January 20, 1974, it lifted off the runway.",
+    "source": "https://en.wikipedia.org/wiki/General_Dynamics_F-16_Fighting_Falcon"
+   }
+  ],
+  "type:h60": [
+   {
+    "id": "h601",
+    "text": "The Black Hawk is named after Black Hawk, a leader of the Sauk people.",
+    "source": "https://en.wikipedia.org/wiki/Sikorsky_UH-60_Black_Hawk"
+   },
+   {
+    "id": "h602",
+    "text": "A Black Hawk can carry 11 troops with all their gear.",
+    "source": "https://en.wikipedia.org/wiki/Sikorsky_UH-60_Black_Hawk"
+   },
+   {
+    "id": "h603",
+    "text": "The first Black Hawk flew on October 17, 1974.",
+    "source": "https://en.wikipedia.org/wiki/Sikorsky_UH-60_Black_Hawk"
+   }
+  ],
+  "type:jayhawk": [
+   {
+    "id": "jayhawk1",
+    "text": "The Coast Guard flies Jayhawk helicopters mostly for search and rescue.",
+    "source": "https://en.wikipedia.org/wiki/Sikorsky_MH-60_Jayhawk"
+   },
+   {
+    "id": "jayhawk2",
+    "text": "A Jayhawk is built to fly a crew of four up to about 300 miles out to sea.",
+    "source": "https://en.wikipedia.org/wiki/Sikorsky_MH-60_Jayhawk"
+   },
+   {
+    "id": "jayhawk3",
+    "text": "Coast Guard Air Station Clearwater flies Jayhawks.",
+    "source": "https://en.wikipedia.org/wiki/Sikorsky_MH-60_Jayhawk"
+   }
+  ],
+  "type:r44": [
+   {
+    "id": "r441",
+    "text": "The Robinson R44 seats a pilot and three passengers in two rows.",
+    "source": "https://en.wikipedia.org/wiki/Robinson_R44"
+   },
+   {
+    "id": "r442",
+    "text": "The R44 first flew on March 31, 1990.",
+    "source": "https://en.wikipedia.org/wiki/Robinson_R44"
+   }
+  ],
+  "type:h135": [
+   {
+    "id": "h1351",
+    "text": "This kind of helicopter is mostly used as an air ambulance.",
+    "source": "https://en.wikipedia.org/wiki/Airbus_H135"
+   },
+   {
+    "id": "h1352",
+    "text": "Its back doors open like a clamshell, right under the tail.",
+    "source": "https://en.wikipedia.org/wiki/Airbus_H135"
+   },
+   {
+    "id": "h1353",
+    "text": "This helicopter first flew in February 1994.",
+    "source": "https://en.wikipedia.org/wiki/Airbus_H135"
+   }
+  ],
+  "type:h145": [
+   {
+    "id": "h1451",
+    "text": "This helicopter is used for air ambulance work and search and rescue.",
+    "source": "https://en.wikipedia.org/wiki/Airbus_H145"
+   },
+   {
+    "id": "h1452",
+    "text": "In 2019 one of these helicopters landed on top of Aconcagua, a mountain almost 23,000 feet high.",
+    "source": "https://en.wikipedia.org/wiki/Airbus_H145"
+   },
+   {
+    "id": "h1453",
+    "text": "The first one flew on June 12, 1999, in Germany.",
+    "source": "https://en.wikipedia.org/wiki/Airbus_H145"
+   }
+  ],
+  "type:b407": [
+   {
+    "id": "b4071",
+    "text": "The Bell 407's four-blade rotor was first made for an Army scout helicopter.",
+    "source": "https://en.wikipedia.org/wiki/Bell_407"
+   },
+   {
+    "id": "b4072",
+    "text": "The first Bell 407 flew on June 29, 1995.",
+    "source": "https://en.wikipedia.org/wiki/Bell_407"
+   }
+  ],
+  "type:as350": [
+   {
+    "id": "as3501",
+    "text": "This helicopter's French name, Écureuil, means squirrel.",
+    "source": "https://en.wikipedia.org/wiki/Eurocopter_AS350_%C3%89cureuil"
+   },
+   {
+    "id": "as3502",
+    "text": "In 2005 a test pilot landed one of these helicopters on top of Mount Everest.",
+    "source": "https://en.wikipedia.org/wiki/Eurocopter_AS350_%C3%89cureuil"
+   },
+   {
+    "id": "as3503",
+    "text": "The first one flew on June 27, 1974.",
+    "source": "https://en.wikipedia.org/wiki/Eurocopter_AS350_%C3%89cureuil"
+   }
+  ],
+  "group:helicopter": [
+   {
+    "id": "helicopter1",
+    "text": "A helicopter can take off straight up, hover in one spot, and fly forward, backward or sideways.",
+    "source": "https://en.wikipedia.org/wiki/Helicopter"
+   },
+   {
+    "id": "helicopter2",
+    "text": "The small rotor on the tail keeps the helicopter's body from spinning around under the big rotor.",
+    "source": "https://en.wikipedia.org/wiki/Helicopter"
+   }
+  ],
+  "group:military": [
+   {
+    "id": "military1",
+    "text": "MacDill Air Force Base in Tampa opened in 1939. It's named after Colonel Leslie MacDill.",
+    "source": "https://en.wikipedia.org/wiki/MacDill_Air_Force_Base"
+   },
+   {
+    "id": "military2",
+    "text": "Jets from MacDill flew over Tampa Stadium after the national anthem at two Super Bowls, XVIII and XXV.",
+    "source": "https://en.wikipedia.org/wiki/MacDill_Air_Force_Base"
+   }
+  ],
+  "airline:SWA": [
+   {
+    "id": "swa1",
+    "text": "Southwest started in 1967 under a different name: Air Southwest Co.",
+    "source": "https://en.wikipedia.org/wiki/Southwest_Airlines"
+   }
+  ],
+  "airline:DAL": [
+   {
+    "id": "dal1",
+    "text": "Delta started in 1925 in Macon, Georgia.",
+    "source": "https://en.wikipedia.org/wiki/Delta_Air_Lines"
+   },
+   {
+    "id": "dal2",
+    "text": "Delta's first plane was a crop duster, used to fight beetles that ate cotton.",
+    "source": "https://en.wikipedia.org/wiki/Delta_Air_Lines"
+   },
+   {
+    "id": "dal3",
+    "text": "In 1959 Delta was the first airline to fly the Douglas DC-8 jet.",
+    "source": "https://en.wikipedia.org/wiki/Delta_Air_Lines"
+   }
+  ],
+  "airline:AAL": [
+   {
+    "id": "aal1",
+    "text": "American Airlines was formed in 1930 by joining together more than 80 small airlines.",
+    "source": "https://en.wikipedia.org/wiki/American_Airlines"
+   },
+   {
+    "id": "aal2",
+    "text": "American started its passenger service on June 26, 1936.",
+    "source": "https://en.wikipedia.org/wiki/American_Airlines"
+   }
+  ],
+  "airline:UAL": [
+   {
+    "id": "ual1",
+    "text": "In 1933 United brought in the Boeing 247, often called the first modern airliner.",
+    "source": "https://en.wikipedia.org/wiki/United_Airlines"
+   },
+   {
+    "id": "ual2",
+    "text": "One of United's roots is an air service between Victoria, Canada and Seattle, started by William Boeing himself.",
+    "source": "https://en.wikipedia.org/wiki/United_Airlines"
+   }
+  ],
+  "airline:JBU": [
+   {
+    "id": "jbu1",
+    "text": "JetBlue's founders first wanted to call the airline \"Taxi.\"",
+    "source": "https://en.wikipedia.org/wiki/JetBlue_Airways"
+   },
+   {
+    "id": "jbu2",
+    "text": "JetBlue's first flights, on February 11, 2000, went to Buffalo and Fort Lauderdale.",
+    "source": "https://en.wikipedia.org/wiki/JetBlue_Airways"
+   }
+  ],
+  "airline:FFT": [
+   {
+    "id": "fft1",
+    "text": "Frontier's first flights in 1994 went from Denver to four cities in North Dakota.",
+    "source": "https://en.wikipedia.org/wiki/Frontier_Airlines"
+   }
+  ],
+  "airline:ASA": [
+   {
+    "id": "asa1",
+    "text": "Alaska Airlines began as McGee Airways, started by a man everyone called \"Mac.\"",
+    "source": "https://en.wikipedia.org/wiki/Alaska_Airlines"
+   },
+   {
+    "id": "asa2",
+    "text": "The name Alaska Airlines was picked in 1944, just beating a rival that wanted the same name.",
+    "source": "https://en.wikipedia.org/wiki/Alaska_Airlines"
+   }
+  ],
+  "airline:SCX": [
+   {
+    "id": "scx1",
+    "text": "Sun Country's first flight, in January 1983, went from Sioux Falls to Las Vegas.",
+    "source": "https://en.wikipedia.org/wiki/Sun_Country_Airlines"
+   }
+  ],
+  "airline:AAY": [
+   {
+    "id": "aay1",
+    "text": "Allegiant was started in January 1997 by Mitch Allee.",
+    "source": "https://en.wikipedia.org/wiki/Allegiant_Air"
+   },
+   {
+    "id": "aay2",
+    "text": "Allegiant was first called WestJet Express, and changed its name after a fight over the trademark.",
+    "source": "https://en.wikipedia.org/wiki/Allegiant_Air"
+   }
+  ],
+  "airline:VXP": [
+   {
+    "id": "vxp1",
+    "text": "Avelo's oldest roots are Casino Express, an airline started in 1987 to fly gamblers to Elko, Nevada.",
+    "source": "https://en.wikipedia.org/wiki/Avelo_Airlines"
+   },
+   {
+    "id": "vxp2",
+    "text": "Avelo's first flight under its own name was on April 28, 2021.",
+    "source": "https://en.wikipedia.org/wiki/Avelo_Airlines"
+   }
+  ],
+  "airline:MXY": [
+   {
+    "id": "mxy1",
+    "text": "Breeze's very first flight, on May 27, 2021, took off from Tampa International.",
+    "source": "https://en.wikipedia.org/wiki/Breeze_Airways"
+   },
+   {
+    "id": "mxy2",
+    "text": "Breeze's founder wanted to call it the \"World's Nicest Airline.\"",
+    "source": "https://en.wikipedia.org/wiki/Breeze_Airways"
+   }
+  ],
+  "airline:ACA": [
+   {
+    "id": "aca1",
+    "text": "Air Canada started out in 1937 as Trans-Canada Air Lines, set up by an act of the Canadian government.",
+    "source": "https://en.wikipedia.org/wiki/Air_Canada"
+   },
+   {
+    "id": "aca2",
+    "text": "Air Canada's early version was the first airline in the world to book seats with a computer system.",
+    "source": "https://en.wikipedia.org/wiki/Air_Canada"
+   },
+   {
+    "id": "aca3",
+    "text": "In 1987 Air Canada became the first airline in the world to ban smoking on every flight.",
+    "source": "https://en.wikipedia.org/wiki/Air_Canada"
+   }
+  ],
+  "airline:WJA": [
+   {
+    "id": "wja1",
+    "text": "WestJet got its name because all its first routes were in Western Canada.",
+    "source": "https://en.wikipedia.org/wiki/WestJet"
+   },
+   {
+    "id": "wja2",
+    "text": "One of WestJet's five founders, David Neeleman, later started JetBlue.",
+    "source": "https://en.wikipedia.org/wiki/WestJet"
+   },
+   {
+    "id": "wja3",
+    "text": "WestJet's first flight was on February 29, 1996, a leap day.",
+    "source": "https://en.wikipedia.org/wiki/WestJet"
+   }
+  ],
+  "airline:BAW": [
+   {
+    "id": "baw1",
+    "text": "British Airways traces back to an airline that started the world's first daily international flights, London to Paris, in 1919.",
+    "source": "https://en.wikipedia.org/wiki/British_Airways"
+   },
+   {
+    "id": "baw2",
+    "text": "British Airways flew the Concorde, the supersonic jet, starting in 1976.",
+    "source": "https://en.wikipedia.org/wiki/British_Airways"
+   }
+  ],
+  "airline:CMP": [
+   {
+    "id": "cmp1",
+    "text": "Copa started in Panama in 1944, with help from Pan Am.",
+    "source": "https://en.wikipedia.org/wiki/Copa_Airlines"
+   },
+   {
+    "id": "cmp2",
+    "text": "Copa's first flights, in 1947, used three Douglas C-47 planes inside Panama.",
+    "source": "https://en.wikipedia.org/wiki/Copa_Airlines"
+   }
+  ],
+  "airline:EDW": [
+   {
+    "id": "edw1",
+    "text": "Edelweiss is named after the Swiss national flower, which is painted on its planes.",
+    "source": "https://en.wikipedia.org/wiki/Edelweiss_Air"
+   },
+   {
+    "id": "edw2",
+    "text": "Edelweiss started in 1995 with just one plane.",
+    "source": "https://en.wikipedia.org/wiki/Edelweiss_Air"
+   }
+  ],
+  "airline:CFG": [
+   {
+    "id": "cfg1",
+    "text": "Condor's first vacation flight, in 1956, took pilgrims to the Holy Land.",
+    "source": "https://en.wikipedia.org/wiki/Condor_(airline)"
+   },
+   {
+    "id": "cfg2",
+    "text": "In 1971 Condor was the first vacation airline in the world to fly the Boeing 747.",
+    "source": "https://en.wikipedia.org/wiki/Condor_(airline)"
+   }
+  ],
+  "airline:FDX": [
+   {
+    "id": "fdx1",
+    "text": "FedEx began as an idea Fred Smith had while he was in college.",
+    "source": "https://en.wikipedia.org/wiki/FedEx_Express"
+   },
+   {
+    "id": "fdx2",
+    "text": "FedEx's first night of deliveries was April 17, 1973, with 14 small Falcon jets.",
+    "source": "https://en.wikipedia.org/wiki/FedEx_Express"
+   }
+  ],
+  "airline:UPS": [
+   {
+    "id": "ups1",
+    "text": "UPS started shipping by air in 1929, with packages riding as luggage on airline flights.",
+    "source": "https://en.wikipedia.org/wiki/UPS_Airlines"
+   },
+   {
+    "id": "ups2",
+    "text": "In 1980 UPS opened its first big sorting center for air packages, in Louisville, Kentucky.",
+    "source": "https://en.wikipedia.org/wiki/UPS_Airlines"
+   }
+  ],
+  "airline:RPA": [
+   {
+    "id": "rpa1",
+    "text": "Republic started flying for American Eagle on August 1, 2013, from Chicago.",
+    "source": "https://en.wikipedia.org/wiki/Republic_Airways"
+   }
+  ],
+  "airline:SKW": [
+   {
+    "id": "skw1",
+    "text": "SkyWest began in 1972, when a lawyer in St. George, Utah bought a tiny airline to fly businessmen to Salt Lake City.",
+    "source": "https://en.wikipedia.org/wiki/SkyWest_Airlines"
+   }
+  ],
+  "airline:ENY": [
+   {
+    "id": "eny1",
+    "text": "Envoy began as a group of small airlines flying under the American Eagle name.",
+    "source": "https://en.wikipedia.org/wiki/Envoy_Air"
+   },
+   {
+    "id": "eny2",
+    "text": "The first American Eagle flight was in 1984.",
+    "source": "https://en.wikipedia.org/wiki/Envoy_Air"
+   }
+  ],
+  "airline:EDV": [
+   {
+    "id": "edv1",
+    "text": "Endeavor started in 1985 as Express Airlines I, and took the name Endeavor in 2013.",
+    "source": "https://en.wikipedia.org/wiki/Endeavor_Air"
+   }
+  ],
+  "airline:JIA": [
+   {
+    "id": "jia1",
+    "text": "PSA is named after Pacific Southwest Airlines, a well-known California airline.",
+    "source": "https://en.wikipedia.org/wiki/PSA_Airlines"
+   },
+   {
+    "id": "jia2",
+    "text": "PSA started in 1979 as Vee Neal Airlines in Latrobe, Pennsylvania, named after its owner.",
+    "source": "https://en.wikipedia.org/wiki/PSA_Airlines"
+   }
+  ],
+  "airport:TPA": [
+   {
+    "id": "tpa1",
+    "text": "Tampa Bay is where airline service began: on January 1, 1914, a seaplane flew from St. Petersburg to Tampa on the world's first scheduled airline flight.",
+    "source": "https://en.wikipedia.org/wiki/Tampa_International_Airport"
+   },
+   {
+    "id": "tpa2",
+    "text": "Tampa International was the first airport in the world with a driverless train to the gates.",
+    "source": "https://en.wikipedia.org/wiki/Tampa_International_Airport"
+   },
+   {
+    "id": "tpa3",
+    "text": "When Tampa's control tower opened in 1972, it was the tallest in the country.",
+    "source": "https://en.wikipedia.org/wiki/Tampa_International_Airport"
+   }
+  ],
+  "airport:TPF": [
+   {
+    "id": "tpf1",
+    "text": "From 1935 to 1945 the little airport on Davis Islands was Tampa's main airport.",
+    "source": "https://en.wikipedia.org/wiki/Peter_O._Knight_Airport"
+   },
+   {
+    "id": "tpf2",
+    "text": "Peter O. Knight Airport is named after a well-known lawyer and businessman.",
+    "source": "https://en.wikipedia.org/wiki/Peter_O._Knight_Airport"
+   }
+  ],
+  "airport:LAL": [
+   {
+    "id": "lal1",
+    "text": "Lakeland Linder hosts Sun 'n Fun, a big week-long airshow and fly-in, every spring.",
+    "source": "https://en.wikipedia.org/wiki/Lakeland_Linder_International_Airport"
+   },
+   {
+    "id": "lal2",
+    "text": "Lakeland Linder is named after Paul Scott Linder, a local businessman.",
+    "source": "https://en.wikipedia.org/wiki/Lakeland_Linder_International_Airport"
+   }
+  ],
+  "airport:PIE": [
+   {
+    "id": "pie1",
+    "text": "St. Pete-Clearwater airport was first called Pinellas International, which is where the code PIE comes from.",
+    "source": "https://en.wikipedia.org/wiki/St._Pete%E2%80%93Clearwater_International_Airport"
+   },
+   {
+    "id": "pie2",
+    "text": "Work on St. Pete-Clearwater airport started in March 1941, and the Army used it to train pilots in World War II.",
+    "source": "https://en.wikipedia.org/wiki/St._Pete%E2%80%93Clearwater_International_Airport"
+   }
+  ],
+  "airport:SRQ": [
+   {
+    "id": "srq1",
+    "text": "Sarasota's airport code is SRQ. The Q is just a filler letter.",
+    "source": "https://en.wikipedia.org/wiki/Sarasota%E2%80%93Bradenton_International_Airport"
+   },
+   {
+    "id": "srq2",
+    "text": "In World War II the Sarasota airport became an Army airfield.",
+    "source": "https://en.wikipedia.org/wiki/Sarasota%E2%80%93Bradenton_International_Airport"
+   }
+  ],
+  "airport:MCO": [
+   {
+    "id": "mco1",
+    "text": "Orlando's code MCO comes from the airport's old name, McCoy Air Force Base.",
+    "source": "https://en.wikipedia.org/wiki/Orlando_International_Airport"
+   },
+   {
+    "id": "mco2",
+    "text": "Orlando's airport began as an Army airfield in World War II.",
+    "source": "https://en.wikipedia.org/wiki/Orlando_International_Airport"
+   }
+  ],
+  "airport:MIA": [
+   {
+    "id": "mia1",
+    "text": "Miami's first airport was opened in 1929 as Pan American Field.",
+    "source": "https://en.wikipedia.org/wiki/Miami_International_Airport"
+   },
+   {
+    "id": "mia2",
+    "text": "Miami International used to be called Wilcox Field, after a lawyer for the Port Authority.",
+    "source": "https://en.wikipedia.org/wiki/Miami_International_Airport"
+   }
+  ],
+  "airport:ATL": [
+   {
+    "id": "atl1",
+    "text": "Atlanta's airport is named after two former Atlanta mayors, William Hartsfield and Maynard Jackson.",
+    "source": "https://en.wikipedia.org/wiki/Hartsfield%E2%80%93Jackson_Atlanta_International_Airport"
+   },
+   {
+    "id": "atl2",
+    "text": "Atlanta's airport started out on an abandoned auto racetrack.",
+    "source": "https://en.wikipedia.org/wiki/Hartsfield%E2%80%93Jackson_Atlanta_International_Airport"
+   },
+   {
+    "id": "atl3",
+    "text": "The first plane landed at Atlanta's airfield on September 15, 1926. Back then it was called Candler Field.",
+    "source": "https://en.wikipedia.org/wiki/Hartsfield%E2%80%93Jackson_Atlanta_International_Airport"
+   }
+  ],
+  "airport:ORD": [
+   {
+    "id": "ord1",
+    "text": "O'Hare is named after Butch O'Hare, a Navy pilot who won the Medal of Honor.",
+    "source": "https://en.wikipedia.org/wiki/O%27Hare_International_Airport"
+   },
+   {
+    "id": "ord2",
+    "text": "O'Hare's code is ORD because it used to be called Orchard Field.",
+    "source": "https://en.wikipedia.org/wiki/O%27Hare_International_Airport"
+   },
+   {
+    "id": "ord3",
+    "text": "O'Hare started as a factory that built military cargo planes in World War II.",
+    "source": "https://en.wikipedia.org/wiki/O%27Hare_International_Airport"
+   }
+  ],
+  "airport:MDW": [
+   {
+    "id": "mdw1",
+    "text": "Chicago Midway is named after the Battle of Midway in World War II.",
+    "source": "https://en.wikipedia.org/wiki/Chicago_Midway_International_Airport"
+   },
+   {
+    "id": "mdw2",
+    "text": "Midway opened in 1923 as Chicago Air Park, with one cinder runway.",
+    "source": "https://en.wikipedia.org/wiki/Chicago_Midway_International_Airport"
+   }
+  ],
+  "airport:JFK": [
+   {
+    "id": "jfk1",
+    "text": "JFK opened in 1948. Most people called it Idlewild, after the golf course it replaced.",
+    "source": "https://en.wikipedia.org/wiki/John_F._Kennedy_International_Airport"
+   },
+   {
+    "id": "jfk2",
+    "text": "Idlewild was renamed for President Kennedy in late 1963.",
+    "source": "https://en.wikipedia.org/wiki/John_F._Kennedy_International_Airport"
+   }
+  ],
+  "airport:LGA": [
+   {
+    "id": "lga1",
+    "text": "LaGuardia is named after Fiorello La Guardia, a former mayor of New York City.",
+    "source": "https://en.wikipedia.org/wiki/LaGuardia_Airport"
+   },
+   {
+    "id": "lga2",
+    "text": "Before it was an airport, the LaGuardia site was a summer beach resort.",
+    "source": "https://en.wikipedia.org/wiki/LaGuardia_Airport"
+   }
+  ],
+  "airport:EWR": [
+   {
+    "id": "ewr1",
+    "text": "Newark's airport opened in October 1928, the first major airport for the New York area.",
+    "source": "https://en.wikipedia.org/wiki/Newark_Liberty_International_Airport"
+   },
+   {
+    "id": "ewr2",
+    "text": "Newark's airport was built on 68 acres of marshland.",
+    "source": "https://en.wikipedia.org/wiki/Newark_Liberty_International_Airport"
+   }
+  ],
+  "airport:BOS": [
+   {
+    "id": "bos1",
+    "text": "Boston Logan opened in 1923 and is named after General Edward Lawrence Logan.",
+    "source": "https://en.wikipedia.org/wiki/Boston_Logan_International_Airport"
+   }
+  ],
+  "airport:BWI": [
+   {
+    "id": "bwi1",
+    "text": "BWI was first called Friendship International Airport. President Truman dedicated it in 1950.",
+    "source": "https://en.wikipedia.org/wiki/Baltimore/Washington_International_Thurgood_Marshall_Airport"
+   },
+   {
+    "id": "bwi2",
+    "text": "BWI was renamed in 2005 in honor of Thurgood Marshall.",
+    "source": "https://en.wikipedia.org/wiki/Baltimore/Washington_International_Thurgood_Marshall_Airport"
+   },
+   {
+    "id": "bwi3",
+    "text": "BWI's code used to be BAL. It changed to BWI in 1980.",
+    "source": "https://en.wikipedia.org/wiki/Baltimore/Washington_International_Thurgood_Marshall_Airport"
+   }
+  ]
+ }
 }
