@@ -421,10 +421,18 @@ function band(el,prev){const raw=el<20?0:el<50?1:2;if(prev==null||raw===prev)ret
 function spot(la,lo,alt){const[x,y]=xy(la,lo),d=Math.hypot(x,y)*NM2MI;return{brg:(deg(Math.atan2(x,y))+360)%360,dist:d,el:deg(Math.atan2(Math.max(0,alt),d*5280))}}
 const lmk=k=>{const L=S.lm?.[k]||{};return{name:String(L.name||"").trim(),look:String(L.look||"").trim()}};
 const sideText=k=>{const L=lmk(k);return L.look||(L.name?`Look toward ${L.name}`:`Look ${PLAIN[k]}`)};
-const CORNERS={1:["N","E"],3:["S","E"],5:["S","W"],7:["N","W"]};
-function cornerText(o){const[a,b]=CORNERS[o];return lmk(a).name||lmk(b).name?`${sideText(a)}, toward ${lmk(b).name||"the "+PLAIN[b]}`:`Look ${PLAIN[a]}${PLAIN[b]}`}
-const crossText=(a,b)=>`Start ${lmk(a).name?"at "+lmk(a).name:"to the "+PLAIN[a]}, it's heading ${lmk(b).name?"toward "+lmk(b).name:PLAIN[b]}`;
-const overText=k=>`Look straight up. It's coming from ${lmk(k).name?"over "+lmk(k).name:"the "+PLAIN[k]}`;
+const CORNERS={1:["N","E"],3:["S","E"],5:["S","W"],7:["N","W"]},CK={1:"NE",3:"SE",5:"SW",7:"NW"},LMKEYS=[...SIDES,"NE","SE","SW","NW"];
+const plainOf=k=>PLAIN[k]||{NE:"northeast",SE:"southeast",SW:"southwest",NW:"northwest"}[k];
+// a corner can have its own landmark (optional, set by the setup link); otherwise it is built from the two sides
+function cornerText(o){const c=lmk(CK[o]);if(c.look)return c.look;if(c.name)return`Look toward ${c.name}`;const[a,b]=CORNERS[o];return lmk(a).name||lmk(b).name?`${sideText(a)}, toward ${lmk(b).name||"the "+PLAIN[b]}`:`Look ${PLAIN[a]}${PLAIN[b]}`}
+// "Look over the lake" -> "Watch over the lake"; "Look towards the road" -> "Watch from the road"
+function watchText(k){const L=lmk(k),r=L.look.replace(/^look\s+/i,"");
+  if(L.look&&r!==L.look){const t=r.replace(/^out\s+/i,"");return/^towards?\s+/i.test(t)?"Watch from "+t.replace(/^towards?\s+/i,""):"Watch "+t}
+  return L.name?`Watch from ${L.name}`:`Watch to the ${plainOf(k)}`}
+const crossText=(a,b)=>`${watchText(a)}, it will fly ${lmk(b).name?"toward "+lmk(b).name:plainOf(b)}`;
+// use a corner's own landmark when it has one, otherwise the side
+const placeKey=(o,q)=>CK[o]&&lmk(CK[o]).name?CK[o]:SIDES[q];
+const overText=k=>`Look straight up. It's coming from ${lmk(k).name?"over "+lmk(k).name:"the "+plainOf(k)}`;
 // Based on where the plane will be from the house over the next 2 minutes, never on its heading alone
 function predict(p){
   const st=p.lk??={},base={...p,lat:p.nowLat??p.lat,lon:p.nowLon??p.lon},pts=[];
@@ -435,11 +443,13 @@ function predict(p){
   let text,mode;
   if(st.over){mode="over";let from=now;
     if(now.el>=60){const[la,lo]=ahead(base,-30);from=spot(la,lo,p.alt-p.vr/2)} // right overhead: say where it came from
-    st.fq=sticky(from.brg,st.fq,4);text=overText(SIDES[st.fq])}
-  else{st.fq=null;st.qa=sticky(now.brg,st.qa,4);st.qb=sticky(end.brg,st.qb,4);
+    st.fq=sticky(from.brg,st.fq,4);st.fo=sticky(from.brg,st.fo,8);text=overText(placeKey(st.fo,st.fq))}
+  else{st.fq=st.fo=null;st.qa=sticky(now.brg,st.qa,4);st.qb=sticky(end.brg,st.qb,4);st.oa=sticky(now.brg,st.oa,8);st.ob=sticky(end.brg,st.ob,8);
     let span=Math.abs(end.brg-now.brg)%360;span=Math.min(span,360-span);
     st.cross=st.qa!==st.qb&&span>=(st.cross?40:50);
-    if(st.cross){mode="cross";text=crossText(SIDES[st.qa],SIDES[st.qb])}
+    if(st.cross){mode="cross";let a=placeKey(st.oa,st.qa),b=placeKey(st.ob,st.qb);
+      if(lmk(a).name&&lmk(a).name===lmk(b).name){a=SIDES[st.qa];b=SIDES[st.qb]} // never "from the lake toward the lake"
+      text=crossText(a,b)}
     else{let sx=0,sy=0;for(const q of pts){sx+=Math.sin(rad(q.brg));sy+=Math.cos(rad(q.brg))}
       st.o=sticky((deg(Math.atan2(sx,sy))+360)%360,st.o,8);
       mode=st.o%2?"corner":"side";text=st.o%2?cornerText(st.o):sideText(SIDES[st.o/2])}}
@@ -733,13 +743,13 @@ function cleanSetup(o){if(!o||typeof o!=="object"||Array.isArray(o))return null;
   for(const k of C)if(typeof o[k]==="boolean")c[k]=o[k];
   if(typeof o.map==="string"&&LAYERS[o.map])c.map=o.map;
   const fa=txt(o.faaAirports,200);if(fa!=null&&/^[A-Za-z0-9 ,;]*$/.test(fa))c.faaAirports=fa;
-  if(o.lm&&typeof o.lm==="object"){const lm={};for(const k of SIDES){const v=o.lm[k];if(v&&typeof v==="object"){const n=txt(v.name,60),l=txt(v.look,60);if(n!=null||l!=null)lm[k]={name:n||"",look:l||""}}}if(Object.keys(lm).length)c.lm=lm}
+  if(o.lm&&typeof o.lm==="object"){const lm={};for(const k of LMKEYS){const v=o.lm[k];if(v&&typeof v==="object"){const n=txt(v.name,60),l=txt(v.look,60);if(n!=null||l!=null)lm[k]={name:n||"",look:l||""}}}if(Object.keys(lm).length)c.lm=lm}
   return Object.keys(c).length?c:null}
 function decodeSetup(s){try{const b=atob(s.replace(/-/g,"+").replace(/_/g,"/"));return JSON.parse(new TextDecoder().decode(Uint8Array.from(b,ch=>ch.charCodeAt(0))))}catch{return null}}
 const YES=v=>v?"on":"off";
 function describeSetup(c){const out=[];
   if(c.lat!=null)out.push(`House location: ${c.lat.toFixed(4)}, ${c.lon.toFixed(4)}`);
-  if(c.lm)for(const k of SIDES)if(c.lm[k])out.push(`${cap(PLAIN[k])}: ${c.lm[k].name||"(plain direction)"}${c.lm[k].look?` – "${c.lm[k].look}"`:""}`);
+  if(c.lm)for(const k of LMKEYS)if(c.lm[k])out.push(`${cap(plainOf(k))}: ${c.lm[k].name||"(plain direction)"}${c.lm[k].look?` – "${c.lm[k].look}"`:""}`);
   if(c.rad!=null)out.push(`Counts as over the house within ${c.rad} miles`);if(c.max!=null)out.push(`Ignore planes higher than ${fmt(c.max)} ft`);
   const L={small:"Small planes and helicopters",snd:"Flyover chime",sp:"Special chime",pop:"Pop-up notices",wake:"Keep the screen awake",emerg:"Emergency codes",emergSnd:"Emergency sound",faa:"Airport alerts",faaSnd:"Airport alert sound",recap:"Evening recap"};
   for(const k of C)if(c[k]!=null)out.push(`${L[k]}: ${YES(c[k])}`);

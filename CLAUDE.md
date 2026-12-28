@@ -47,8 +47,8 @@ Dad runs a local helper; the page and facts file update themselves from this pub
 - They say where the plane is, not that he can see it. Never say "you'll see it".
 - Base it on where the plane is from the house, never its heading alone. Predict its path over the next 2 minutes:
   - Stays on one side: "Look out [N landmark]" etc.
-  - Stays in a corner: combine two, e.g. NE = "Look out [N], toward [E]".
-  - Crosses sides: "Start at [W], it's heading toward [N]".
+  - Stays in a corner: the corner's own landmark if one is set (optional NE/SE/SW/NW entries, only from the setup link), else combine two, e.g. NW = "Look over [N], toward [W]".
+  - Crosses sides (Matt's wording): "Watch over [W], it will fly toward [E]". The start comes from that side's wording: "Look over X" -> "Watch over X", "Look towards X" -> "Watch from X". A corner with a landmark is used for the start or end, and it never says "from X toward X".
   - Nearly overhead: "Look straight up. It's coming from over [S]". Matt: never say "Go outside".
 - Add how high to look: low, halfway up, or high.
 - No flicker when a plane is near the line between directions (hysteresis).
