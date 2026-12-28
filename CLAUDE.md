@@ -10,16 +10,26 @@ A page Matt's dad leaves open on his Windows laptop in Tampa. It tells him when 
 
 **How we work:** one phase at a time. Stop for Matt's OK after each phase. Matt does all account sign-ins; walk him through them step by step.
 
-## Current files (the original local version)
-- `planewatch.html`: the whole app in one file (Leaflet, OpenStreetMap tiles).
-- `helper.ps1` (Windows) and `helper.py` (Mac): local servers on localhost:8757. They serve the page and fetch plane data from adsb.fi.
-- `Start Plane Watch Windows.bat` / `Start Plane Watch Mac.command`: launch the helpers.
-- `localhost:8757/?demo` runs simulated planes.
-- Note: the page currently treats any host other than localhost/127.0.0.1 as demo mode. This must change when it's hosted.
+## How it's built (backup plan, since Phase 1 failed)
+Dad runs a local helper; the page and facts file update themselves from this public GitHub repo (`mattmullins7-byte/plane-watch`).
+
+- `app/`: **the only files that auto-update.** `planewatch.html` (the whole app, one file), `facts.json`, `manifest.json` (version + size + SHA-256 of the other two).
+  - After ANY change to `app/`, run `tools/make-manifest.ps1` and commit the manifest with it. The helper refuses downloads that don't match; CI (`check.yml`) fails if the manifest is stale.
+  - `app/**` is `-text` in `.gitattributes` so checksums match GitHub's bytes exactly. Don't change that.
+  - Pushing to `main` reaches Dad within ~30 min (helper check) + up to 1 min (page checks `/version`, then reloads; settings live in localStorage so they survive).
+- `windows/`: installed on Dad's PC; **never auto-updates.** Changing any of these means Dad needs a new download: tell Matt.
+  - `helper.ps1`: localhost-only server on port 8757 (Windows PowerShell 5.1, keep it plain ASCII). Routes: `/`, `/facts.json`, `/version`, `/favicon.ico`, `/planes?lat&lon&dist` (rounded to 2 decimals, cached 4 s), `/sqk/7500|7600|7700` (cached 45 s), `/faa` (cached 90 s). Nothing else; no CORS headers; HttpListener rejects any Host other than localhost. All adsb.fi calls share one 1.1 s pacing clock and back off on errors (5 s doubling to 60 s).
+  - Updates: asks the GitHub API for the newest commit on `main`, downloads `app/` at that exact commit from raw.githubusercontent.com, checks it against the manifest, swaps it in. Falls back to the current copy, then to `bundled/` (the copy from install).
+  - `install.ps1` / `Install Plane Watch.bat`: copies to `%LOCALAPPDATA%\Programs\PlaneWatch`, desktop + Start menu icons, Apps list entry (HKCU), asks about starting with Windows. No admin. Re-running updates in place.
+  - `uninstall.ps1` / `Uninstall Plane Watch.bat`: removes everything; refuses to delete a folder not named PlaneWatch containing helper.ps1.
+- `tools/`: `make-manifest.ps1` (`-Check` to verify), `make-zip.ps1` (builds `dist/PlaneWatch.zip`), `make-icon.ps1`.
+- **Installer releases:** push a tag `vX.Y.Z` and `release.yml` publishes the zip. Permanent link: https://github.com/mattmullins7-byte/plane-watch/releases/latest/download/PlaneWatch.zip
+- **Testing env vars for the helper:** `PLANEWATCH_NOOPEN=1` (don't open a browser), `PLANEWATCH_UPDATE_BASE=<url of a folder like app/>` (update from there instead of GitHub), `PLANEWATCH_CHECK_SECONDS=15`, `PLANEWATCH_FEED=<url>`. Test installs with `install.ps1 -Target <scratch>\PlaneWatch -Desktop/-Startup/-Programs <scratch dirs> -NoRegistry -NoLaunch -Quiet`.
+- The page treats any host other than localhost/127.0.0.1 as demo mode. `localhost:8757/?demo` runs simulated planes.
 
 ## Plan
 1. **Prove the hosting.** Code on GitHub, auto-deployed to a free Cloudflare Worker that serves the page and replaces the helpers as the data relay. First a tiny Worker that only fetches adsb.fi, run 10+ minutes. A cloud test once got a 403. If adsb.fi blocks the Worker, do NOT work around it: tell Matt and switch to the backup plan.
-   - **Result (2026-12-28): FAILED.** Probe Worker (`probe/`) got HTTP 403 on 24 of 24 checks over 11 minutes (Cloudflare ATL, replies in 2-25 ms). adsb.fi itself sits behind Cloudflare and refuses requests from Workers; the same request from Matt's home connection returns 200. Treated as deliberate; no workaround attempted. We're on the **backup plan** below.
+   - **Result (2026-12-28): FAILED.** Probe Worker (`probe/`) got HTTP 403 on 24 of 24 checks over 11 minutes (Cloudflare ATL, replies in 2-25 ms). adsb.fi itself sits behind Cloudflare and refuses requests from Workers; the same request from Matt's home connection returns 200. Treated as deliberate; no workaround attempted. We're on the **backup plan** below. Probe Worker deleted.
 2. **Redesign.** Current look is rudimentary; Matt dislikes the colors (blue, magenta, pale green) and the map. Show 3 different mockups before building. Readable across a room on a laptop; works on a phone. Map switcher: satellite, dark, street. Check each tile source loads and its terms allow this use. Keep credits.
 3. **Made for Dad.** Where to look (landmarks), plain-English sentence, fun facts, two tones, daily recap. Details below.
 4. **Worldwide emergencies** (off by default).

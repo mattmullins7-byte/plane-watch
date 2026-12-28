@@ -1,0 +1,25 @@
+# Publishes the installer zip when a version tag like v1.0.0 is pushed.
+# The permanent download link always points at the newest one:
+#   https://github.com/mattmullins7-byte/plane-watch/releases/latest/download/PlaneWatch.zip
+name: Release installer
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the zip
+        shell: pwsh
+        run: ./tools/make-zip.ps1
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >
+          gh release create "$GITHUB_REF_NAME" dist/PlaneWatch.zip
+          --title "Plane Watch $GITHUB_REF_NAME"
+          --notes "Download PlaneWatch.zip, right-click it and choose Extract All, then double-click Install Plane Watch."
+          --latest

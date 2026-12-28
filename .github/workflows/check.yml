@@ -1,0 +1,25 @@
+# Runs on every push: makes sure the files Dad's helper downloads are complete
+# and match their manifest, and that the Windows scripts have no syntax errors.
+name: Check
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Manifest matches the app files
+        shell: pwsh
+        run: ./tools/make-manifest.ps1 -Check
+      - name: Windows scripts parse
+        shell: pwsh
+        run: |
+          $bad = 0
+          foreach ($f in Get-ChildItem windows, tools -Filter *.ps1) {
+            $errs = $null
+            $null = [System.Management.Automation.Language.Parser]::ParseFile($f.FullName, [ref]$null, [ref]$errs)
+            if ($errs) { $bad++; $errs | ForEach-Object { Write-Host "$($f.Name): $($_.Message)" } }
+            if ([IO.File]::ReadAllBytes($f.FullName) | Where-Object { $_ -gt 127 }) { $bad++; Write-Host "$($f.Name): has non-ASCII characters" }
+          }
+          if ($bad) { exit 1 }

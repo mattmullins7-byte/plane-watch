@@ -233,6 +233,11 @@ $("open").onclick=show;$("back").onclick=()=>{sel=null;tick()};$("cancel").oncli
 $("save").onclick=()=>{read();$("dlg").close();moved()};
 $("pickBtn").onclick=()=>{read();store.set("pw",S);$("dlg").close();if(map){picking=true;$("pick").hidden=false;$("map").style.cursor="crosshair"}};
 $("geo").onclick=()=>navigator.geolocation?.getCurrentPosition(g=>{$("lat").value=g.coords.latitude.toFixed(5);$("lon").value=g.coords.longitude.toFixed(5)},()=>{$("intro").textContent="The laptop wouldn't share its location. Click your house on the map instead."});
+/* ---------- updates: reload when the helper has a newer page (settings live in this browser, so they stay) ---------- */
+let version=null;
+async function checkVersion(){try{const r=await fetch("/version",{cache:"no-store"});if(!r.ok)return;const v=(await r.json()).version;
+  if(!v)return;if(version==null)version=v;else if(v!==version&&!$("dlg").open&&!picking)location.reload()}catch{}}
+if(["127.0.0.1","localhost"].includes(location.hostname)){checkVersion();setInterval(checkVersion,60000)}
 drawLog();awake();if(S.lat==null)show();tick();
 // A worker keeps the clock running at full speed when this tab is in the background
 try{const w=new Worker(URL.createObjectURL(new Blob(["setInterval(()=>postMessage(0),1000)"])));w.onmessage=tick;w.onerror=()=>setInterval(tick,1000)}catch{setInterval(tick,1000)}

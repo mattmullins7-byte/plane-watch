@@ -1,6 +1,6 @@
 * text=auto
-*.command text eol=lf
-*.py text eol=lf
-*.sh text eol=lf
+# Files Dad's helper downloads: keep exact bytes so their checksums match what's on GitHub
+app/** -text
 *.bat text eol=crlf
 *.ps1 text eol=crlf
+*.ico binary
