@@ -319,9 +319,15 @@ const AIRLINES={AAL:["AA","American Airlines"],DAL:["DL","Delta Air Lines"],UAL:
   CFG:["DE","Condor"],OCN:["4Y","Discover Airlines"],EDW:["WK","Edelweiss"],SWR:["LX","Swiss"],ICE:["FI","Icelandair"],TAP:["TP","TAP Air Portugal"],THY:["TK","Turkish Airlines"],
   UAE:["EK","Emirates"],QTR:["QR","Qatar Airways"],AMX:["AM","Aeromexico"],VOI:["Y4","Volaris"],VIV:["VB","Viva Aerobus"],AVA:["AV","Avianca"],CMP:["CM","Copa Airlines"],
   LAN:["LA","LATAM"],BWA:["BW","Caribbean Airlines"],BHS:["UP","Bahamasair"],
-  FDX:["FX","FedEx"],UPS:["5X","UPS"],GTI:["5Y","Atlas Air"],ABX:["GB","ABX Air"],ATN:["8C","Air Transport International"],CKS:["K4","Kalitta Air"],ABD:["","Amerijet"],
+  FDX:["FX","FedEx"],UPS:["5X","UPS"],GTI:["5Y","Atlas Air"],ABX:["GB","ABX Air"],ATN:["8C","Air Transport International"],CKS:["K4","Kalitta Air"],KFS:["","Kalitta Charters"],AJT:["M6","Amerijet"],
+  PAC:["PO","Polar Air Cargo"],CLX:["CV","Cargolux"],GEC:["LH","Lufthansa Cargo"],BOX:["3S","AeroLogic"],NCR:["N8","National Airlines"],WGN:["KD","Western Global Airlines"],KYE:["GG","Sky Lease Cargo"],
+  SOO:["9S","Southern Air"],CJT:["W8","Cargojet"],DHK:["D0","DHL"],BCS:["QY","DHL"],DAE:["D5","DHL"],MAA:["M7","Mas Air"],KRE:["","Aerosucre"],LCO:["","LATAM Cargo"],TPA:["","Avianca Cargo"],
+  MTN:["","Mountain Air Cargo"],WIG:["","Wiggins Airways"],MPH:["MP","Martinair Cargo"],ABW:["RU","AirBridgeCargo"],CAO:["CA","Air China Cargo"],CKK:["CK","China Cargo Airlines"],
   EJA:["","NetJets"],LXJ:["","Flexjet"]};
 const carrier=p=>AIRLINE_CALL.test(p.call)?AIRLINES[p.call.slice(0,3)]:null;
+// Cargo planes: by airline, by freighter-only types, or by the registered owner
+const CARGO_AIRLINES=new Set("FDX UPS GTI ABX ATN CKS KFS AJT PAC CLX GEC BOX NCR WGN KYE SOO CJT DHK BCS DAE MAA KRE LCO TPA MTN WIG MPH ABW CAO CKK".split(" ")),CARGO_TYPES=new Set(["MD11","A306","DC10"]);
+const isCargo=p=>!p.mil&&(AIRLINE_CALL.test(p.call)&&CARGO_AIRLINES.has(p.call.slice(0,3))||CARGO_TYPES.has(p.t)||/\bCARGO\b|FREIGHT|FEDERAL EXPRESS|UNITED PARCEL|ATLAS AIR|KALITTA|POLAR AIR/i.test(p.own||""));
 // Routes: adsb.lol's route files first, adsbdb as the backup. Each answer becomes a list of stops.
 async function lookRoute(call){
   const c=routes.get(call);if(c&&(c.done||Date.now()<c.retry))return;routes.set(call,{retry:Date.now()+30000});
@@ -359,7 +365,7 @@ const airline=p=>routes.get(p.call)?.v?.airline?.name||carrier(p)?.[1]||"";
 const routeText=p=>{const l=legOf(p);return l?`${code(l[0])} to ${code(l[1])}`:""};
 const label=p=>{const r=routeText(p);return r?` – ${r}`:p.mil?" – military":""};
 // "BOEING 737 MAX 8" -> "Boeing 737 MAX 8"; words with digits or 3 letters or fewer keep their capitals
-const nice=s=>(s||"").replace(/\bA-(\d{3})/g,"A$1").replace(/[A-Za-z][A-Za-z'-]*/g,w=>w===w.toUpperCase()&&w.length>3&&!/\d/.test(w)?w[0]+w.slice(1).toLowerCase():w);
+const nice=s=>(s||"").replace(/\bA-(\d{3})/g,"A$1").replace(/[A-Za-z][A-Za-z'-]*/g,w=>w===w.toUpperCase()&&w.length>3&&!/\d/.test(w)?w[0]+w.slice(1).toLowerCase():w).replace(/\bMc([a-z])/g,(m,c)=>"Mc"+c.toUpperCase());
 // Plain names for type codes, for when the feed only sends the code
 const TYPE_NAMES={"A318":"Airbus A318","A319":"Airbus A319","A320":"Airbus A320","A321":"Airbus A321","A19N":"Airbus A319neo","A20N":"Airbus A320neo","A21N":"Airbus A321neo","A332":"Airbus A330-200","A333":"Airbus A330-300","A338":"Airbus A330-800","A339":"Airbus A330-900","A359":"Airbus A350-900","A35K":"Airbus A350-1000","A388":"Airbus A380","BCS1":"Airbus A220-100","BCS3":"Airbus A220-300","B712":"Boeing 717","B736":"Boeing 737-600","B737":"Boeing 737-700","B738":"Boeing 737-800","B739":"Boeing 737-900","B37M":"Boeing 737 MAX 7","B38M":"Boeing 737 MAX 8","B39M":"Boeing 737 MAX 9","B752":"Boeing 757-200","B753":"Boeing 757-300","B762":"Boeing 767-200","B763":"Boeing 767-300","B764":"Boeing 767-400","B772":"Boeing 777-200","B77L":"Boeing 777-200LR","B77W":"Boeing 777-300ER","B744":"Boeing 747-400","B748":"Boeing 747-8","B788":"Boeing 787-8","B789":"Boeing 787-9","B78X":"Boeing 787-10","MD11":"McDonnell Douglas MD-11","E170":"Embraer 170","E75L":"Embraer 175","E75S":"Embraer 175","E190":"Embraer 190","E195":"Embraer 195","E290":"Embraer E190-E2","CRJ2":"Bombardier CRJ200","CRJ7":"Bombardier CRJ700","CRJ9":"Bombardier CRJ900","DH8D":"Dash 8-400","C152":"Cessna 152","C172":"Cessna 172","C182":"Cessna 182","C206":"Cessna 206","C208":"Cessna Caravan","P28A":"Piper Cherokee","P28R":"Piper Arrow","PA34":"Piper Seneca","SR20":"Cirrus SR20","SR22":"Cirrus SR22","BE36":"Beechcraft Bonanza","R22":"Robinson R22","R44":"Robinson R44","R66":"Robinson R66","B06":"Bell 206","B407":"Bell 407","EC35":"Airbus H135","EC45":"Airbus H145","AS50":"Airbus H125","H60":"Sikorsky Black Hawk","S76":"Sikorsky S-76","A139":"Leonardo AW139","K35R":"Boeing KC-135 Stratotanker","C17":"Boeing C-17 Globemaster III","C130":"Lockheed C-130 Hercules","C30J":"Lockheed C-130J Super Hercules","F16":"F-16 Fighting Falcon","F35":"F-35 Lightning II","P8":"Boeing P-8 Poseidon","KC46":"Boeing KC-46 Pegasus"};
 const tname=p=>p.type&&p.type!==p.t?nice(p.type):TYPE_NAMES[p.t]||"";
@@ -376,14 +382,17 @@ function special(p){if(p.mil)return"Military plane";if(isHeli(p))return"Helicopt
 /* ---------- facts and the plain-English sentence ---------- */
 let FX={seats:{},aliases:{},facts:{}},FXready=false;
 fetch("facts.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.facts){FX=j;FXready=true}}).catch(()=>{});
-const article=w=>/^(uni|use|eur|one)/i.test(w)?"a":/^[aeiou]/i.test(w)?"an":"a";
+// "a UPS", "an MD-11", "an SR22": short capital-letter names go by how the first letter sounds
+const article=w=>/^(uni|use|eur|one)/i.test(w)||/^U[A-Z]{1,2}\b/.test(w)?"a":/^[aeiou]/i.test(w)||/^[FHLMNRSX][A-Z]{0,2}(?:[-\d]|\b)/.test(w)?"an":"a";
 const cap=s=>s[0].toUpperCase()+s.slice(1);
 function what(p){const al=airline(p),t=tname(p),h=isHeli(p);
   let w=[p.mil&&!al?"military":"",al,t].filter(Boolean).join(" ");
-  if(!t)w+=(w?" ":"")+(h?"helicopter":"plane");else if(h&&!/helicopter/i.test(t))w+=" helicopter";
+  const c=!h&&isCargo(p);
+  if(!t)w+=(w?" ":"")+(h?"helicopter":c?"cargo plane":"plane");else if(h&&!/helicopter/i.test(t))w+=" helicopter";else if(c&&!/cargo|freighter/i.test(t))w+=" cargo plane";
   return w}
 const aWhat=p=>{const w=what(p);return`${article(w)} ${w}`};
-const seatsOf=p=>p.mil?"":FX.seats?.[p.t]||"";
+const seatsOf=p=>p.mil||isCargo(p)?"":FX.seats?.[p.t]||"";
+const cargoOf=p=>isCargo(p)?FX.cargo?.[p.t]?.tons||"":"";
 function phase(p){const l=legOf(p);
   if(l){const[o,d]=l,from=city(o),to=city(d),ao=gc(o.latitude,o.longitude,p.lat,p.lon),ad=gc(p.lat,p.lon,d.latitude,d.longitude);
     if(ao<40&&p.vr>300)return`climbing out of ${from} on its way to ${to}`;
@@ -392,7 +401,7 @@ function phase(p){const l=legOf(p);
     if(p.vr<-500)return`coming down on its way from ${from} to ${to}`;
     return`passing through on its way from ${from} to ${to}`}
   return p.vr>500?"climbing":p.vr<-500?"coming down":"passing through"}
-function sentence(p){const s=seatsOf(p);return`${cap(aWhat(p))}${s?` with ${s}`:""}, ${phase(p)}.`}
+function sentence(p){const s=seatsOf(p),c=cargoOf(p);return`${cap(aWhat(p))}${s?` with ${s}`:c?` that can carry ${c}`:""}, ${phase(p)}.`}
 // One fun fact per plane. Each pool (this type, this airline, these airports) is used in turn,
 // and no fact comes back until the others in its pool have been shown.
 function pools(p){const k=[...(FX.aliases?.[p.t]||[])];
@@ -496,11 +505,16 @@ let days=store.get("pwdays"+SUF,{}),visits=store.get("pwvisits"+SUF,{});
 function dayRec(k=dkey()){return days[k]??={n:0,far:null,low:null,big:null,cov:Array(24).fill(0),v:[]}}
 function saveDays(){const ks=Object.keys(days).sort();for(const k of ks.slice(0,Math.max(0,ks.length-60)))delete days[k];store.set("pwdays"+SUF,days)}
 const seatMax=p=>{const m=(seatsOf(p).match(/\d+/g)||[]).map(Number);return m.length?Math.max(...m):0};
+// Rough maximum takeoff weight in tonnes, used only to rank "biggest" (cargo planes have no seats to compare)
+const SIZE={A388:575,B748:448,B744:397,B743:377,B742:377,B741:333,B74S:318,A345:380,A346:380,C5M:381,B779:352,B778:351,B77W:351,B77L:347,A35K:319,B773:299,MD11:286,A359:280,A343:276,A342:275,
+  C17:265,DC10:263,A338:251,A339:251,B789:254,B78X:254,IL96:250,B772:247,A332:242,A333:242,B788:228,L101:211,B764:204,B763:187,B762:179,A306:171,A30B:165,A310:164,E6:155,E3TF:147,K35R:146,
+  B753:123,B752:116,A21N:97,A321:93,B39M:88,B739:85,P8:85,B38M:82,A20N:79,B738:79,A320:78,A319:75,B737:70,BCS3:70,C130:70,A318:68,B736:66,BCS1:63,B712:54,E190:52,E195:52,E75L:40,E75S:40,CRJ9:38,CRJ7:34};
+const sizeOf=p=>SIZE[p.t]||seatMax(p)*.4;
 function countPass(p){const d=dayRec();d.n++;
   const l=legOf(p),h=home();
   if(l){const o=l[0],mi=gc(h[0],h[1],o.latitude,o.longitude)*NM2MI;if(mi>30&&(!d.far||mi>d.far.mi))d.far={mi,city:city(o),code:code(o),who:aWhat(p)}}
   if(!d.low||p.alt<d.low.alt)d.low={alt:p.alt,who:aWhat(p)};
-  const sm=seatMax(p);if(sm&&(!d.big||sm>d.big.s))d.big={s:sm,who:aWhat(p),seats:seatsOf(p)};
+  const sz=sizeOf(p);if(sz&&(!d.big||!d.big.v||sz>d.big.s))d.big={v:2,s:sz,who:aWhat(p),seats:seatsOf(p),cargo:cargoOf(p)}; // v2: ranked by size, not seats
   const key=p.reg||p.hex,m=dkey().slice(0,7),mon=visits[m]??={};
   const v=mon[key]??={c:0,who:""};v.c++;v.who=`${p.reg||name(p)}, ${aWhat(p)}`;
   for(const k of Object.keys(visits))if(k<dkey(new Date(Date.now()-40*864e5)).slice(0,7))delete visits[k];
@@ -514,7 +528,7 @@ function recapLines(k){const d=days[k];if(!d)return null;const isToday=k===dkey(
   out.push(d.n?`${fmt(d.n)} plane${d.n===1?"":"s"} flew over${isToday?" so far today":""}.`:`No planes flew over while Plane Watch was on.`);
   if(d.far)out.push(`Came from farthest away: ${d.far.who} from ${d.far.city}, about ${fmt(d.far.mi)} miles away.`);
   if(d.low&&d.n)out.push(`Lowest: ${d.low.who} at ${fmt(d.low.alt)} feet.`);
-  if(d.big)out.push(`Biggest: ${d.big.who}, with ${d.big.seats}.`);
+  if(d.big)out.push(`Biggest: ${d.big.who}${d.big.seats?`, with ${d.big.seats}`:d.big.cargo?`, which can carry ${d.big.cargo}`:""}.`);
   const m=k.slice(0,7),mon=visits[m]||{},when=m===dkey().slice(0,7)?"this month":"that month";
   for(const key of d.v.filter(x=>(mon[x]?.c||0)>=3).sort((a,b)=>mon[b].c-mon[a].c).slice(0,3))out.push(`A regular: ${mon[key].who}, has flown over ${mon[key].c} times ${when}.`);
   const on=d.cov.reduce((a,b)=>a+b,0),now=new Date(),span=isToday?now.getHours()*60+now.getMinutes():1440;

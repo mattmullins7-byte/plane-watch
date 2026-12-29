@@ -1189,5 +1189,44 @@
     "source": "https://en.wikipedia.org/wiki/Baltimore/Washington_International_Thurgood_Marshall_Airport"
    }
   ]
- }
+ },
+ "cargo": {
+  "B77L": {
+   "tons": "about 120 tons",
+   "source": "https://www.boeing.com/freighters"
+  },
+  "B763": {
+   "tons": "about 60 tons",
+   "source": "https://www.boeing.com/freighters"
+  },
+  "B748": {
+   "tons": "about 145 tons",
+   "source": "https://boeing.com/resources/boeingdotcom/company/about_bca/startup/pdf/freighters/747-8F-freighter.pdf"
+  },
+  "B744": {
+   "tons": "about 135 tons",
+   "source": "https://www.globalair.com/articles/cargo-queen-the-boeing-747s-impact-on-global-freight-transportation/8784"
+  },
+  "MD11": {
+   "tons": "about 100 tons",
+   "source": "https://en.wikipedia.org/wiki/McDonnell_Douglas_MD-11"
+  },
+  "A306": {
+   "tons": "about 55 tons",
+   "source": "https://airbus.com/en/who-we-are/company-history/commercial-aircraft-history/previous-generation-aircraft/a300-600/a300-600f"
+  },
+  "A332": {
+   "tons": "about 65 tons",
+   "source": "https://aircraft.airbus.com/en/aircraft/freighters/a330-200f"
+  },
+  "B738": {
+   "tons": "about 25 tons",
+   "source": "https://www.boeing.com/resources/boeingdotcom/commercial/services/assets/brochure/737_800BCF.pdf"
+  },
+  "B752": {
+   "tons": "about 35 tons",
+   "source": "https://en.wikipedia.org/wiki/Boeing_757"
+  }
+ },
+ "cargoNote": "Most a freighter of that type can carry (structural payload), turned into US tons and rounded. Used only for cargo planes, in place of seats."
 }

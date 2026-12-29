@@ -57,7 +57,7 @@ Dad runs a local helper; the page and facts file update themselves from this pub
 - `?demo` uses made-up landmarks.
 
 ### Phase 3: plain English and fun facts
-- One sentence: airline, from/to, typical seat count, and climbing / landing / passing through. Leave out anything unknown.
+- One sentence: airline, from/to, typical seat count (cargo planes: "cargo plane that can carry about N tons" from `facts.json` `cargo`, never seats; detection in `isCargo()`), and climbing / landing / passing through. Leave out anything unknown.
 - One fun fact per plane from a facts file covering common aircraft types, airlines and airports seen around Tampa.
 - Research each fact and save its source link. Skip any that can't be verified. Avoid records that change. Show Matt the list before it goes live.
 - Don't repeat a fact until the others for that type are used. Use the build year when the feed has it.
@@ -68,7 +68,7 @@ Dad runs a local helper; the page and facts file update themselves from this pub
 - Both at once: play only the special one. Test button and on/off for each.
 
 ### Phase 3: daily recap
-- Total planes, farthest origin, lowest, biggest, repeat visitors ("over 6 times this month").
+- Total planes, farthest origin, lowest, biggest (ranked by plane size from the `SIZE` table, not seats, so cargo widebodies count; old seat-based records lack `v:2` and get replaced), repeat visitors ("over 6 times this month").
 - Shown in the evening, with past days to look back on. Stored only in his browser.
 - Only count what it saw while running; say so if it was off part of the day.
 

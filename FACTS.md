@@ -228,3 +228,22 @@ Shown in the plain-English sentence, after the word "with".
 | AS50 | room for 4 to 6 passengers | [link](https://en.wikipedia.org/wiki/Eurocopter_AS350_%C3%89cureuil) |
 
 Seat counts that could not be checked word-for-word (737-700/800/900 by model, A330-200/300 typical) use the family range or the figure on the page, as noted in the wording.
+
+
+## Cargo planes: how much they can carry
+
+Shown in place of seats when the plane is a cargo plane (cargo airline like FedEx, UPS, Atlas or Kalitta, a freighter-only type like the MD-11 or A300, or a freight company as the registered owner). Figures are the most a freighter of that type can carry (structural payload), turned into US tons and rounded. A cargo plane of any other type just says "cargo plane".
+
+| Type | Shown as | Source |
+|---|---|---|
+| B77L | about 120 tons | [link](https://www.boeing.com/freighters) |
+| B763 | about 60 tons | [link](https://www.boeing.com/freighters) |
+| B748 | about 145 tons | [link](https://boeing.com/resources/boeingdotcom/company/about_bca/startup/pdf/freighters/747-8F-freighter.pdf) |
+| B744 | about 135 tons | [link](https://www.globalair.com/articles/cargo-queen-the-boeing-747s-impact-on-global-freight-transportation/8784) |
+| MD11 | about 100 tons | [link](https://en.wikipedia.org/wiki/McDonnell_Douglas_MD-11) |
+| A306 | about 55 tons | [link](https://airbus.com/en/who-we-are/company-history/commercial-aircraft-history/previous-generation-aircraft/a300-600/a300-600f) |
+| A332 | about 65 tons | [link](https://aircraft.airbus.com/en/aircraft/freighters/a330-200f) |
+| B738 | about 25 tons | [link](https://www.boeing.com/resources/boeingdotcom/commercial/services/assets/brochure/737_800BCF.pdf) |
+| B752 | about 35 tons | [link](https://en.wikipedia.org/wiki/Boeing_757) |
+
+Less certain: the 747-8F (Boeing's older figure, 133 tonnes), the 747-400F (a trade article, 274,100 lb), and the 757 freighter (Wikipedia, about 33 tonnes).
